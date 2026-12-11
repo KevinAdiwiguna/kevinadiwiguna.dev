@@ -8,6 +8,8 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    // CLI (migrate/push/studio) butuh koneksi langsung; pooler transaksi
+    // tidak mendukung operasi schema. Runtime app tetap pakai DATABASE_URL.
+    url: process.env.DIRECT_URL || env("DATABASE_URL"),
   },
 });

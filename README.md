@@ -65,7 +65,10 @@ dengan kredensial `SEED_ADMIN_*` dari `.env`.
 ### Environment
 
 ```ini
+# Runtime app. Untuk Supabase gunakan transaction pooler (port 6543).
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/kevinadiwiguna?schema=public
+# Opsional, khusus Prisma CLI (migrate/push/seed). Koneksi langsung, bukan pooler.
+DIRECT_URL=
 BETTER_AUTH_SECRET=...
 BETTER_AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000

@@ -10,7 +10,14 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient(): PrismaClient {
-  const adapter = new PrismaPg({ connectionString });
+  // Pool kecil: Supabase pooler membatasi jumlah client per project, dan di
+  // serverless/Vercel setiap instance fungsi punya proses sendiri.
+  const adapter = new PrismaPg({
+    connectionString,
+    max: 2,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
+  });
   return new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
