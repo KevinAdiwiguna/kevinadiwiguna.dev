@@ -1,0 +1,162 @@
+import { ArrowLeft, Clock } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { TiptapRenderer } from "@/components/blog/tiptap-renderer";
+import { formatDate } from "@/lib/content";
+import { getBlogBySlug } from "@/lib/data/blogs";
+
+type PageParams = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({
+  params,
+}: PageParams): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
+  if (!blog) return { title: "Article not found" };
+
+  return {
+    title: blog.title,
+    description: blog.excerpt,
+    openGraph: {
+      title: blog.title,
+      description: blog.excerpt,
+      type: "article",
+      publishedTime: blog.publishedAt?.toISOString(),
+      tags: blog.tags,
+    },
+  };
+}
+
+export default function BlogDetailPage({ params }: PageParams) {
+  return (
+    <Suspense
+      fallback={
+        <div className="container-site py-20">
+          <div className="h-8 w-32 animate-pulse rounded bg-surface-2" />
+          <div className="mt-10 h-24 w-3/4 animate-pulse rounded bg-surface-2" />
+        </div>
+      }
+    >
+      <BlogDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogDetail({ params }: PageParams) {
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
+  if (!blog) notFound();
+
+  return (
+    <article className="pb-20">
+      <header className="border-b border-line pt-10 pb-12 md:pt-14 md:pb-16">
+        <div className="container-site">
+          <Link
+            href="/blogs"
+            className="group mb-10 inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
+          >
+            <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
+            cd ../writing
+          </Link>
+
+          <div className="max-w-4xl">
+            <div className="mb-5 flex flex-wrap items-center gap-4 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
+              <span className="text-accent">$ cat article.md</span>
+              <span className="h-px w-6 bg-line-strong" />
+              <span>
+                {blog.publishedAt ? formatDate(blog.publishedAt) : "draft"}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Clock className="size-3" />
+                {blog.readingTime} min read
+              </span>
+            </div>
+
+            <h1 className="text-[clamp(2.2rem,5.5vw,4.6rem)] leading-[1.02] font-medium tracking-tight text-balance">
+              {blog.title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
+              {blog.excerpt}
+            </p>
+
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {blog.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.52rem] tracking-[0.06em] text-muted uppercase"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      {blog.coverUrl ? (
+        <div className="container-site pt-10">
+          {/* biome-ignore lint/performance/noImgElement: remote R2 cover with unknown dimensions */}
+          <img
+            src={blog.coverUrl}
+            alt={blog.title}
+            className="aspect-[16/8] w-full rounded-sm border border-line object-cover"
+          />
+        </div>
+      ) : null}
+
+      <div className="container-site pt-10 md:pt-14">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.28fr]">
+          <div className="mx-auto w-full max-w-3xl lg:mx-0">
+            <TiptapRenderer content={blog.content} />
+          </div>
+
+          <aside className="hidden lg:block">
+            <div className="sticky top-28 space-y-6 border-l border-line pl-6">
+              <div>
+                <p className="terminal-line">{"// meta"}</p>
+                <dl className="mt-3 space-y-2 font-mono text-[0.55rem] tracking-[0.06em] uppercase">
+                  <div className="flex justify-between gap-2 border-b border-line pb-2">
+                    <dt className="text-muted">words</dt>
+                    <dd>{blog.readingTime * 220}+</dd>
+                  </div>
+                  <div className="flex justify-between gap-2 border-b border-line pb-2">
+                    <dt className="text-muted">read</dt>
+                    <dd>{blog.readingTime} min</dd>
+                  </div>
+                  <div className="flex justify-between gap-2 border-b border-line pb-2">
+                    <dt className="text-muted">state</dt>
+                    <dd className="text-accent">
+                      {blog.published ? "published" : "draft"}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <p className="font-mono text-[0.55rem] leading-relaxed text-muted">
+                Spotted an error or want to discuss the implementation?{" "}
+                <a
+                  href="/#contact"
+                  className="border-b border-accent/40 text-accent hover:border-accent"
+                >
+                  send a packet
+                </a>
+                .
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div className="mt-16 border-t border-line pt-6">
+          <Link
+            href="/blogs"
+            className="group inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
+          >
+            <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
+            back to writing
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

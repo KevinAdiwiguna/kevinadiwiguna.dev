@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# kevinadiwiguna.dev
 
-## Getting Started
+Portfolio + CMS pribadi **Ida Bagus Kevin Adiwiguna** — full-stack engineer & web developer asal Mataram, Lombok.
 
-First, run the development server:
+Dibangun dengan Next.js App Router (Turbopack), TypeScript strict, Tailwind CSS v4, GSAP + Lenis, canvas ASCII portrait, PostgreSQL + Prisma 7, Better Auth, Tiptap, dan Cloudflare R2.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+| Layer | Teknologi |
+| --- | --- |
+| Framework | Next.js 16 App Router, React 19, Turbopack |
+| Styling | Tailwind CSS v4, primitive shadcn-style (CVA + Radix UI) |
+| Motion | GSAP + `@gsap/react` (ScrollTrigger, Flip), Lenis disinkronkan ke `gsap.ticker` |
+| Hero visual | Canvas 2D ASCII portrait (foto GitHub → luminance → glyph grid) |
+| Database | PostgreSQL + Prisma 7 (`prisma-client`, driver adapter `PrismaPg`) |
+| Auth | Better Auth (`prismaAdapter` + `nextCookies`) |
+| Editor | Tiptap (JSON disimpan di kolom `Json`) |
+| Upload | Cloudflare R2 — presigned PUT 3 langkah |
+
+## Struktur
+
+```
+prisma/
+  schema.prisma        # auth + CMS models
+  seed.ts              # seed admin, projects, blogs, experience, messages
+src/
+  actions/             # Server Actions (Zod + ActionResult)
+  app/
+    (site)/            # halaman publik + scrollytelling
+    dashboard/         # CMS: projects, blogs, experience, inbox
+    login/             # Better Auth sign-in
+    api/auth/[...all]/ # Better Auth handler
+  components/
+    motion/            # Lenis/GSAP provider, cursor, route transitions
+    visuals/           # hero ASCII portrait (canvas, scanline, glitch)
+public/
+  portrait.jpg         # foto hero (ganti file ini untuk memperbarui ASCII)
+    editor/            # Tiptap editor + upload R2
+    sections/          # hero, graph, tech, projects, blogs, experience, contact
+    dashboard/         # form, tabel, tombol aksi
+    ui/                # primitive UI
+  lib/
+    prisma.ts          # singleton Prisma 7
+    auth.ts            # konfigurasi Better Auth server
+    auth-client.ts     # client Better Auth
+    session.ts         # requireSession untuk proteksi
+    r2.ts              # presigned URL + public URL
+    validations/       # skema Zod
+    data/              # query publik & admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun install
+cp .env.example .env   # isi nilai sebenarnya
+bunx prisma migrate dev
+bunx prisma db seed
+bun run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Buka [http://localhost:3000](http://localhost:3000), login CMS di [/login](http://localhost:3000/login)
+dengan kredensial `SEED_ADMIN_*` dari `.env`.
 
-## Learn More
+### Environment
 
-To learn more about Next.js, take a look at the following resources:
+```ini
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/kevinadiwiguna?schema=public
+BETTER_AUTH_SECRET=...
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Cloudflare R2 (opsional sampai fitur upload dipakai)
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_BUCKET_NAME=
+R2_PUBLIC_URL=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+SEED_ADMIN_EMAIL=admin@kevinadiwiguna.dev
+SEED_ADMIN_PASSWORD=change-me-in-production
+SEED_ADMIN_NAME="Kevin Adiwiguna"
+```
 
-## Deploy on Vercel
+> Upload gambar di dashboard memerlukan kelima variabel `R2_*`. Tanpa itu, editor tetap
+> berfungsi tetapi tombol upload akan mengembalikan error konfigurasi.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+bun run dev      # dev server (Turbopack)
+bun run build    # production build + type check
+bun run start    # jalankan hasil build
+bun run lint     # Biome check
+bun run format   # Biome format --write
+```
+
+## Catatan teknis
+
+- **Cache Components** aktif (`cacheComponents`, `partialPrefetching`). Data dinamis diakses
+  lewat `connection()` dan dibungkus `<Suspense>`; promise `params` diteruskan ke child async.
+- **Reduced motion**: animasi GSAP dilewati saat `prefers-reduced-motion: reduce`.
+- **Server Actions** selalu mengembalikan `{ success, data, error, fieldErrors }` — tidak
+  pernah melempar error ke client.
+- **Prisma** di-generate ke `src/generated/prisma` (di-ignore dari Biome).
+- **R2**: alur upload = minta presigned URL → `PUT` langsung ke R2 → simpan key/URL ke DB.
