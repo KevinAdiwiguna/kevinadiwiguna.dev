@@ -37,5 +37,8 @@ export const auth = betterAuth({
     },
   },
   plugins: [nextCookies()],
-  trustedOrigins: [baseURL],
+  trustedOrigins:
+    process.env.NODE_ENV === "production"
+      ? [baseURL]
+      : [baseURL, "http://localhost:3000", "http://127.0.0.1:3000"],
 });
