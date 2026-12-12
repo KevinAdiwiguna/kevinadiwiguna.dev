@@ -185,5 +185,6 @@ export function formatMonth(date: Date | string): string {
   return new Intl.DateTimeFormat("en-GB", {
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   }).format(new Date(date));
 }

@@ -24,9 +24,9 @@ type ExperienceFormData = {
   order: number;
 };
 
-function toDateInput(date: Date | null | undefined) {
+function toMonthInput(date: Date | null | undefined) {
   if (!date) return "";
-  return new Date(date).toISOString().slice(0, 10);
+  return new Date(date).toISOString().slice(0, 7);
 }
 
 export function ExperienceForm({
@@ -149,29 +149,29 @@ export function ExperienceForm({
         <div className="space-y-6">
           <FormSection title="timeline">
             <FormField
-              label="Start date"
+              label="Start month"
               htmlFor="startDate"
               error={errors?.startDate}
             >
               <input
                 id="startDate"
                 name="startDate"
-                type="date"
+                type="month"
                 required
-                defaultValue={toDateInput(experience?.startDate)}
+                defaultValue={toMonthInput(experience?.startDate)}
                 className="h-11 w-full rounded-sm border border-line bg-background/60 px-3 font-mono text-sm outline-none transition-colors focus:border-accent"
               />
             </FormField>
             <FormField
-              label="End date"
+              label="End month"
               htmlFor="endDate"
               error={errors?.endDate}
             >
               <input
                 id="endDate"
                 name="endDate"
-                type="date"
-                defaultValue={toDateInput(experience?.endDate)}
+                type="month"
+                defaultValue={toMonthInput(experience?.endDate)}
                 className="h-11 w-full rounded-sm border border-line bg-background/60 px-3 font-mono text-sm outline-none transition-colors focus:border-accent"
               />
             </FormField>

@@ -5,7 +5,7 @@ export const experienceSchema = z
     company: z.string().trim().min(2, "Company is required.").max(120),
     role: z.string().trim().min(2, "Role is required.").max(120),
     location: z.string().trim().max(120).optional(),
-    startDate: z.coerce.date({ message: "Enter a valid start date." }),
+    startDate: z.coerce.date({ message: "Enter a valid start month." }),
     endDate: z.coerce.date().optional(),
     current: z.coerce.boolean().default(false),
     description: z.string().trim().min(10, "Describe the role.").max(2000),
@@ -14,7 +14,7 @@ export const experienceSchema = z
     order: z.coerce.number().int().min(0).max(999).default(0),
   })
   .refine((value) => value.current || Boolean(value.endDate), {
-    message: "End date is required unless this is your current role.",
+    message: "End month is required unless this is your current role.",
     path: ["endDate"],
   });
 
