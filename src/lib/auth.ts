@@ -39,6 +39,10 @@ export const auth = betterAuth({
   plugins: [nextCookies()],
   trustedOrigins:
     process.env.NODE_ENV === "production"
-      ? [baseURL]
+      ? [
+          baseURL,
+          "https://kevinadiwiguna.dev",
+          "https://www.kevinadiwiguna.dev",
+        ]
       : [baseURL, "http://localhost:3000", "http://127.0.0.1:3000"],
 });
