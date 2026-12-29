@@ -40,8 +40,7 @@ export function HeroSection() {
           .from(".hero-title", { y: 26, opacity: 0, duration: 0.85 }, "-=0.35")
           .from(".hero-lede", { y: 18, opacity: 0, duration: 0.7 }, "-=0.5")
           .from(".hero-cta", { y: 14, opacity: 0, duration: 0.6 }, "-=0.45")
-          .from(".hero-card", { y: 24, opacity: 0, scale: 0.985, duration: 0.9 }, "-=0.85")
-          .from(".hero-profile", { y: 10, opacity: 0, duration: 0.5, stagger: 0.06 }, "-=0.5");
+          .from(".hero-profile", { y: 10, opacity: 0, duration: 0.5, stagger: 0.06 }, "-=0.35");
       });
       return () => mm.revert();
     },
@@ -50,8 +49,8 @@ export function HeroSection() {
 
   return (
     <section ref={ref} className="relative overflow-hidden">
-      <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-12 sm:px-8 md:pb-14 md:pt-20">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 md:mb-14">
+      <div className="mx-auto max-w-[1200px] px-5 pb-14 pt-14 sm:px-8 md:pb-20 md:pt-24">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="hero-meta eyebrow">
             <span className="eyebrow-dot" />
             Full-stack developer
@@ -69,90 +68,32 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div>
-            <h1 className="hero-title display text-[clamp(2.6rem,6.1vw,5rem)]">
-              Building high-performance,{" "}
-              <span className="font-serif-italic text-primary">futuristic</span>{" "}
-              web applications.
-            </h1>
-            <p className="hero-lede mt-7 max-w-xl text-[17px] leading-relaxed text-ink-soft">
-              I&apos;m Ida Bagus Kevin Adiwiguna — a full-stack developer crafting
-              scalable systems, thoughtful interfaces, and reliable infrastructure
-              with Next.js, TypeScript, and clean architecture.
-            </p>
+        <h1 className="hero-title display mt-10 max-w-5xl text-[clamp(2.6rem,6.6vw,5.4rem)]">
+          Building high-performance,{" "}
+          <span className="font-serif-italic text-primary">futuristic</span>{" "}
+          web applications.
+        </h1>
 
-            <div className="hero-cta mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href="/work"
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                View selected work
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
-              >
-                Get in touch
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-card relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-            <div className="relative overflow-hidden rounded-[28px] border border-border bg-card p-3">
-              <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[20px] bg-secondary p-6">
-                {/* hairline grid */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-80"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-                    backgroundSize: "40px 40px",
-                  }}
-                />
-                {/* concentric rings */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/20"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/25"
-                />
-
-                <div className="relative flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    Portraits / 2026
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    UTC+8
-                  </span>
-                </div>
-
-                <div className="relative flex flex-col items-center text-center">
-                  <div className="grid h-32 w-32 place-items-center rounded-full border border-border bg-background sm:h-36 sm:w-36">
-                    <span className="font-serif-italic text-6xl leading-none text-primary">
-                      KA
-                    </span>
-                  </div>
-                  <p className="mt-5 text-[15px] font-medium tracking-tight">
-                    Ida Bagus Kevin Adiwiguna
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Full-stack developer · Mataram, ID
-                  </p>
-                </div>
-
-                <div className="relative flex items-center justify-between border-t border-border pt-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    Open to collaborations
-                  </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                </div>
-              </div>
-            </div>
+        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
+          <p className="hero-lede max-w-xl text-[17px] leading-relaxed text-ink-soft">
+            I&apos;m Ida Bagus Kevin Adiwiguna — a full-stack developer crafting
+            scalable systems, thoughtful interfaces, and reliable infrastructure
+            with Next.js, TypeScript, and clean architecture.
+          </p>
+          <div className="hero-cta flex flex-wrap items-center gap-3">
+            <Link
+              href="/work"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              View selected work
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/#contact"
+              className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
+            >
+              Get in touch
+            </Link>
           </div>
         </div>
       </div>
