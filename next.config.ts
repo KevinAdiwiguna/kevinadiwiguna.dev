@@ -4,8 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    goRoutes: true,
   },
-  // partialPrefetching requires cacheComponents; disabled for auth dynamic routes
+  cacheComponents: true,
+  partialPrefetching: true,
+  reactCompiler: true,
   turbopack: {
     rules: {
       "*.css": {

@@ -1,143 +1,104 @@
-import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { fallbackArticles, fallbackProjects } from "../lib/content/fallback";
+import "dotenv/config";
+import type { Prisma } from "../src/generated/prisma/client";
+import { auth } from "../src/lib/auth";
+import { prisma } from "../src/lib/prisma";
+import { seedBlogs, seedExperiences, seedProjects } from "../src/lib/seed-data";
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL ?? "" });
-const prisma = new PrismaClient({ adapter });
+async function seedAdmin() {
+  const email = process.env.SEED_ADMIN_EMAIL ?? "admin@kevinadiwiguna.dev";
+  const password = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe123!";
+  const name = process.env.SEED_ADMIN_NAME ?? "Kevin Adiwiguna";
 
-async function main() {
-  await prisma.profile.upsert({
-    where: { id: "profile" },
-    update: {},
-    create: {
-      id: "profile",
-      name: "Ida Bagus Kevin Adiwiguna",
-      title: "Full-Stack Developer",
-      bio: "Building high-performance, futuristic web applications with Next.js, TypeScript, and clean architecture.",
-      location: "Mataram, Lombok, Indonesia",
-      email: "me@kevinadiwiguna.dev",
-      github: "https://github.com/KevinAdiwiguna",
-      website: "https://www.kevinadiwiguna.dev",
-    },
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing) {
+    console.log(`✓ admin already exists: ${email}`);
+    return;
+  }
+
+  await auth.api.signUpEmail({
+    body: { email, password, name },
   });
 
-  const techNames = new Set<string>([
-    "TypeScript",
-    "JavaScript",
-    "Python",
-    "Go",
-    "React",
-    "Next.js",
-    "Node.js",
-    "PostgreSQL",
-    "Prisma",
-    "Docker",
-  ]);
-  for (const project of fallbackProjects) {
-    for (const tech of project.tech) techNames.add(tech);
-  }
+  console.log(`✓ created admin: ${email}`);
+}
 
-  const techIds = new Map<string, string>();
-  for (const name of techNames) {
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const tech = await prisma.technology.upsert({
-      where: { slug },
-      update: {},
-      create: { name, slug },
-    });
-    techIds.set(name, tech.id);
-  }
-
-  const projectCategoryNames = [...new Set(fallbackProjects.map((p) => p.category))];
-  const categoryIds = new Map<string, string>();
-  for (const name of projectCategoryNames) {
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const category = await prisma.category.upsert({
-      where: { slug },
-      update: {},
-      create: { name, slug },
-    });
-    categoryIds.set(name, category.id);
-  }
-
-  for (const project of fallbackProjects) {
-    const record = await prisma.project.upsert({
+async function seedProjectData() {
+  for (const project of seedProjects) {
+    const { description, ...rest } = project;
+    await prisma.project.upsert({
       where: { slug: project.slug },
-      update: {
-        title: project.title,
-        description: project.description,
-        content: project.content,
-        status: "published",
-        featured: true,
-        publishedAt: new Date(`${project.year}-01-15T00:00:00.000Z`),
-        categoryId: categoryIds.get(project.category) ?? null,
-      },
-      create: {
-        title: project.title,
-        slug: project.slug,
-        description: project.description,
-        content: project.content,
-        status: "published",
-        featured: true,
-        publishedAt: new Date(`${project.year}-01-15T00:00:00.000Z`),
-        categoryId: categoryIds.get(project.category) ?? null,
-      },
+      update: { ...rest, description: description as Prisma.InputJsonValue },
+      create: { ...rest, description: description as Prisma.InputJsonValue },
     });
-
-    for (const tech of project.tech) {
-      const technologyId = techIds.get(tech);
-      if (!technologyId) continue;
-      await prisma.projectTechnology.upsert({
-        where: {
-          projectId_technologyId: { projectId: record.id, technologyId },
-        },
-        update: {},
-        create: { projectId: record.id, technologyId },
-      });
-    }
   }
+  console.log(`✓ projects: ${seedProjects.length}`);
+}
 
-  for (const article of fallbackArticles) {
-    const categoryName = article.category;
-    const slug = categoryName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const category = await prisma.category.upsert({
-      where: { slug },
-      update: {},
-      create: { name: categoryName, slug },
-    });
-
-    const year = Number(article.date) || new Date().getFullYear();
+async function seedBlogData() {
+  for (const blog of seedBlogs) {
+    const { content, ...rest } = blog;
     await prisma.blogPost.upsert({
-      where: { slug: article.slug },
-      update: {
-        title: article.title,
-        excerpt: article.excerpt,
-        content: article.content,
-        status: "published",
-        readingTime: article.readingTime,
-        publishedAt: new Date(`${year}-02-01T00:00:00.000Z`),
-        categoryId: category.id,
-      },
-      create: {
-        title: article.title,
-        slug: article.slug,
-        excerpt: article.excerpt,
-        content: article.content,
-        status: "published",
-        readingTime: article.readingTime,
-        publishedAt: new Date(`${year}-02-01T00:00:00.000Z`),
-        categoryId: category.id,
-      },
+      where: { slug: blog.slug },
+      update: { ...rest, content: content as Prisma.InputJsonValue },
+      create: { ...rest, content: content as Prisma.InputJsonValue },
     });
   }
+  console.log(`✓ blogs: ${seedBlogs.length}`);
+}
 
-  console.log("Seed complete");
+async function seedExperienceData() {
+  for (const [index, experience] of seedExperiences.entries()) {
+    const id = `seed-experience-${index + 1}`;
+    await prisma.experience.upsert({
+      where: { id },
+      update: experience,
+      create: { id, ...experience },
+    });
+  }
+  console.log(`✓ experiences: ${seedExperiences.length}`);
+}
+
+async function seedMessages() {
+  const count = await prisma.message.count();
+  if (count > 0) {
+    console.log("✓ messages already present");
+    return;
+  }
+
+  await prisma.message.createMany({
+    data: [
+      {
+        name: "Rizky Pratama",
+        email: "rizky@example.com",
+        message:
+          "Halo Kevin, kami sedang membangun portal layanan kampus dan tertarik mendiskusikan arsitektur Next.js + PostgreSQL. Apakah bisa dijadwalkan minggu depan?",
+      },
+      {
+        name: "Nadia Putri",
+        email: "nadia@example.com",
+        message:
+          "The scrollytelling on your portfolio is excellent. Would you be open to a freelance engagement for a product launch site?",
+        read: true,
+      },
+    ],
+  });
+  console.log("✓ seeded demo messages");
+}
+
+async function main() {
+  console.log("→ seeding kevinadiwiguna.dev");
+  await seedAdmin();
+  await seedProjectData();
+  await seedBlogData();
+  await seedExperienceData();
+  await seedMessages();
+  console.log("✔ seed complete");
 }
 
 main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
+  .catch((error) => {
+    console.error("✗ seed failed", error);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

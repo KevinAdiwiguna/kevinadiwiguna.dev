@@ -1,38 +1,55 @@
+// Prisma 7 — https://pris.ly/d/prisma-schema
+// Run `bunx prisma generate` after editing. Runtime uses the pg driver adapter
+// configured in src/lib/prisma.ts and prisma.config.ts.
+
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "esm"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
+// ---------------------------------------------------------------------------
+// Better Auth models (prismaAdapter). Table names are lowercase to match the
+// adapter's default model names.
+// ---------------------------------------------------------------------------
+
 model User {
-  id            String    @id @default(cuid())
+  id            String    @id
   name          String
-  email         String    @unique
+  email         String
   emailVerified Boolean   @default(false)
   image         String?
-  role          String    @default("user")
+  role          String    @default("admin")
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+
+  @@unique([email])
+  @@map("user")
 }
 
 model Session {
-  id        String   @id @default(cuid())
+  id        String   @id
   expiresAt DateTime
-  token     String   @unique
+  token     String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   ipAddress String?
   userAgent String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@map("session")
 }
 
 model Account {
-  id                    String    @id @default(cuid())
+  id                    String    @id
   accountId             String
   providerId            String
   userId                String
@@ -46,161 +63,95 @@ model Account {
   password              String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
+
+  @@map("account")
 }
 
 model Verification {
-  id         String   @id @default(cuid())
+  id         String   @id
   identifier String
   value      String
   expiresAt  DateTime
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+
+  @@map("verification")
 }
 
-model Profile {
-  id          String   @id @default(cuid())
-  name        String
-  title       String?
-  bio         String?
-  avatarUrl   String?
-  location    String?
-  email       String?
-  github      String?
-  website     String?
-  cvUrl       String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
+// ---------------------------------------------------------------------------
+// CMS
+// ---------------------------------------------------------------------------
 
-model SocialLink {
-  id        String   @id @default(cuid())
-  platform  String
-  url       String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model Category {
-  id        String     @id @default(cuid())
-  name      String     @unique
-  slug      String     @unique
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
-  projects  Project[]
-  posts     BlogPost[]
-}
-
-model Tag {
-  id        String        @id @default(cuid())
-  name      String        @unique
-  slug      String        @unique
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
-  posts     BlogPostTag[]
-}
-
-model Technology {
-  id          String              @id @default(cuid())
-  name        String              @unique
-  slug        String              @unique
-  icon        String?
-  createdAt   DateTime            @default(now())
-  updatedAt   DateTime            @updatedAt
-  projects    ProjectTechnology[]
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
 }
 
 model Project {
-  id            String              @id @default(cuid())
-  title         String
-  slug          String              @unique
-  description   String
-  content       String?
-  coverImage    String?
-  githubUrl     String?
-  liveUrl       String?
-  status        String              @default("draft")
-  featured      Boolean             @default(false)
-  publishedAt   DateTime?
-  seoTitle      String?
-  seoDescription String?
-  categoryId    String?
-  category      Category?           @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  images        ProjectImage[]
-  technologies  ProjectTechnology[]
-  createdAt     DateTime            @default(now())
-  updatedAt     DateTime            @updatedAt
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  summary      String
+  description  Json
+  role         String
+  year         Int
+  status       ProjectStatus @default(DRAFT)
+  featured     Boolean       @default(false)
+  order        Int           @default(0)
+  liveUrl      String?
+  repoUrl      String?
+  thumbnailKey String?
+  thumbnailUrl String?
+  tech         String[]      @default([])
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 
-  @@index([status])
-  @@index([featured])
-}
-
-model ProjectImage {
-  id        String   @id @default(cuid())
-  url       String
-  alt       String?
-  order     Int      @default(0)
-  projectId String
-  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-}
-
-model ProjectTechnology {
-  projectId     String
-  technologyId  String
-  project       Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  technology    Technology  @relation(fields: [technologyId], references: [id], onDelete: Cascade)
-
-  @@id([projectId, technologyId])
+  @@index([status, order])
 }
 
 model BlogPost {
-  id          String        @id @default(cuid())
+  id          String    @id @default(cuid())
+  slug        String    @unique
   title       String
-  slug        String        @unique
-  excerpt     String?
-  content     String
-  coverImage  String?
-  ogImage     String?
-  status      String        @default("draft")
-  readingTime Int?
+  excerpt     String
+  content     Json
+  coverKey    String?
+  coverUrl    String?
+  tags        String[]  @default([])
+  published   Boolean   @default(false)
+  readingTime Int       @default(1)
   publishedAt DateTime?
-  seoTitle    String?
-  seoDescription String?
-  categoryId  String?
-  category    Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  tags        BlogPostTag[]
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  @@index([status])
+  @@index([published, publishedAt])
 }
 
-model BlogPostTag {
-  postId String
-  tagId  String
-  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
-  tag    Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+model Experience {
+  id          String    @id @default(cuid())
+  company     String
+  role        String
+  location    String?
+  startDate   DateTime
+  endDate     DateTime?
+  current     Boolean   @default(false)
+  description String
+  highlights  String[]  @default([])
+  url         String?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  @@id([postId, tagId])
+  @@index([order])
 }
 
-model Media {
-  id        String   @id @default(cuid())
-  url       String
-  path      String
-  filename  String
-  mimeType  String?
-  size      Int?
-  width     Int?
-  height    Int?
-  createdAt DateTime @default(now())
-}
-
-model ContactMessage {
+model Message {
   id        String   @id @default(cuid())
   name      String
   email     String
   message   String
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
 }
