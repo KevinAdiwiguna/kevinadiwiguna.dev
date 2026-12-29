@@ -43,18 +43,23 @@ export function ProjectList({ projects }: { projects: ProjectView[] }) {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from(".project-row", {
-        opacity: 0,
-        y: 26,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 80%",
-          once: true,
+      gsap.fromTo(
+        ".project-row",
+        { opacity: 0, y: 32, clipPath: "inset(0 0 100% 0)" },
+        {
+          opacity: 1,
+          y: 0,
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.8,
+          stagger: 0.075,
+          ease: "expo.out",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 80%",
+            once: true,
+          },
         },
-      });
+      );
     },
     { scope: ref },
   );
@@ -156,6 +161,68 @@ function ProjectRow({
   index: number;
 }) {
   const hue = 70 + index * 47;
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const arrowRef = useRef<HTMLSpanElement>(null);
+
+  const onPointerMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    if (prefersReducedMotion()) return;
+    const arrow = arrowRef.current;
+    if (!arrow) return;
+    const rect = arrow.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = event.clientX - cx;
+    const dy = event.clientY - cy;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 140) {
+      gsap.to(arrow, {
+        x: dx * 0.16,
+        y: dy * 0.16,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: true,
+      });
+    } else {
+      gsap.to(arrow, {
+        x: 0,
+        y: 0,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: true,
+      });
+    }
+  };
+
+  const onPointerEnter = () => {
+    if (prefersReducedMotion() || !titleRef.current) return;
+    gsap.to(titleRef.current, {
+      x: 8,
+      duration: 0.5,
+      ease: "expo.out",
+      overwrite: true,
+    });
+  };
+
+  const onPointerLeave = () => {
+    if (prefersReducedMotion()) return;
+    if (titleRef.current) {
+      gsap.to(titleRef.current, {
+        x: 0,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: true,
+      });
+    }
+    if (arrowRef.current) {
+      gsap.to(arrowRef.current, {
+        x: 0,
+        y: 0,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: true,
+      });
+    }
+  };
 
   return (
     <Link
@@ -166,6 +233,9 @@ function ProjectRow({
       data-preview-meta={`${project.role} — ${project.year}`}
       data-preview-hue={String(hue)}
       data-preview-src={project.thumbnailUrl ?? undefined}
+      onPointerMove={onPointerMove}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       className="project-row group relative grid grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-line py-6 transition-colors hover:bg-surface/50 md:grid-cols-[3.5rem_1fr_1fr_auto] md:items-center md:gap-6 md:py-7"
     >
       <span className="font-mono text-[0.6rem] text-muted transition-colors group-hover:text-accent">
@@ -174,7 +244,10 @@ function ProjectRow({
 
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <h3 className="truncate font-display text-2xl tracking-tight uppercase transition-colors group-hover:text-accent md:text-3xl">
+          <h3
+            ref={titleRef}
+            className="truncate font-display text-2xl tracking-tight uppercase transition-colors group-hover:text-accent md:text-3xl"
+          >
             {project.title}
           </h3>
           {project.featured ? (
@@ -206,7 +279,10 @@ function ProjectRow({
         <span className="hidden font-mono text-[0.6rem] tracking-[0.1em] text-muted sm:inline">
           {project.year}
         </span>
-        <span className="flex size-9 items-center justify-center rounded-full border border-line transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+        <span
+          ref={arrowRef}
+          className="flex size-9 items-center justify-center rounded-full border border-line transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground"
+        >
           <ArrowUpRight className="size-4" />
         </span>
       </div>

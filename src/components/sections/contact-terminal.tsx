@@ -3,6 +3,7 @@
 import { Check, Copy, Send, Terminal } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitContact } from "@/actions/contact";
+import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 import type { ActionResult } from "@/lib/action-result";
 import { siteConfig } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,8 @@ export function ContactTerminal() {
     null,
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const successRef = useRef<HTMLParagraphElement>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -22,6 +25,59 @@ export function ContactTerminal() {
       formRef.current?.reset();
     }
   }, [state]);
+
+  useEffect(() => {
+    if (!state?.success || !successRef.current || prefersReducedMotion())
+      return;
+    gsap.fromTo(
+      successRef.current,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" },
+    );
+  }, [state]);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+
+      const tl = gsap.timeline({
+        defaults: { ease: "expo.out" },
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top 78%",
+          once: true,
+        },
+      });
+
+      tl.fromTo(
+        ".contact-terminal",
+        { y: 46, opacity: 0, clipPath: "inset(0 0 100% 0)" },
+        {
+          y: 0,
+          opacity: 1,
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.95,
+        },
+      )
+        .from(
+          ".contact-card",
+          { y: 30, opacity: 0, duration: 0.75, stagger: 0.1 },
+          "-=0.65",
+        )
+        .fromTo(
+          ".contact-prompt-text",
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.95 },
+          "-=0.45",
+        )
+        .from(
+          ".contact-form-field",
+          { opacity: 0, y: 14, duration: 0.55, stagger: 0.07 },
+          "-=0.6",
+        );
+    },
+    { scope: rootRef },
+  );
 
   const copyEmail = async () => {
     try {
@@ -36,8 +92,8 @@ export function ContactTerminal() {
   const errors = state?.success === false ? state.fieldErrors : null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-      <div className="overflow-hidden rounded-sm border border-line-strong bg-[#0a0a09] shadow-[0_30px_90px_-40px_rgba(0,0,0,0.9)]">
+    <div ref={rootRef} className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="contact-terminal overflow-hidden rounded-sm border border-line-strong bg-[#0a0a09] shadow-[0_30px_90px_-40px_rgba(0,0,0,0.9)]">
         <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-foreground/15" />
@@ -54,7 +110,9 @@ export function ContactTerminal() {
           <div className="flex flex-wrap items-center gap-2 font-mono text-[0.6rem] tracking-[0.06em] text-muted">
             <span className="text-accent">➜</span>
             <span className="text-foreground/70">~</span>
-            <span>ssh {siteConfig.email}</span>
+            <span className="contact-prompt-text inline-block">
+              ssh {siteConfig.email}
+            </span>
             <span className="inline-block h-3.5 w-1.5 animate-caret bg-accent" />
           </div>
 
@@ -85,7 +143,7 @@ export function ContactTerminal() {
             />
           </div>
 
-          <div className="space-y-2">
+          <div className="contact-form-field space-y-2">
             <label
               htmlFor="message"
               className="flex items-center justify-between font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase"
@@ -141,7 +199,10 @@ export function ContactTerminal() {
 
           <div aria-live="polite" className="min-h-5">
             {state?.success ? (
-              <p className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.04em] text-accent">
+              <p
+                ref={successRef}
+                className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.04em] text-accent"
+              >
                 <Check className="size-3.5" />
                 [200 OK] payload delivered — expect a reply within 48h.
               </p>
@@ -156,7 +217,7 @@ export function ContactTerminal() {
       </div>
 
       <div className="space-y-6">
-        <div className="rounded-sm border border-line bg-surface/40 p-5">
+        <div className="contact-card rounded-sm border border-line bg-surface/40 p-5">
           <p className="terminal-line">direct_channel</p>
           <button
             type="button"
@@ -176,7 +237,7 @@ export function ContactTerminal() {
           </p>
         </div>
 
-        <div className="rounded-sm border border-line bg-surface/40 p-5 font-mono text-[0.58rem] leading-loose tracking-[0.04em] text-muted">
+        <div className="contact-card rounded-sm border border-line bg-surface/40 p-5 font-mono text-[0.58rem] leading-loose tracking-[0.04em] text-muted">
           <p className="text-accent">$ ping kevin</p>
           <p>PING kevin (10.0.0.1): 56 data bytes</p>
           <p>64 bytes from kevin: icmp_seq=0 ttl=64 time=0.42 ms</p>
@@ -188,7 +249,7 @@ export function ContactTerminal() {
           </p>
         </div>
 
-        <div className="rounded-sm border border-line bg-surface/40 p-5">
+        <div className="contact-card rounded-sm border border-line bg-surface/40 p-5">
           <p className="terminal-line">availability</p>
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">
             {siteConfig.status}
@@ -215,7 +276,7 @@ function Field({
   errors?: string[];
 }) {
   return (
-    <div className="space-y-2">
+    <div className="contact-form-field space-y-2">
       <label
         htmlFor={name}
         className="flex items-center justify-between font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase"

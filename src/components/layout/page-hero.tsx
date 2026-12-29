@@ -1,5 +1,9 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useRef } from "react";
+import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 
 export function PageHero({
   index,
@@ -14,18 +18,66 @@ export function PageHero({
   description: string;
   meta?: string[];
 }) {
+  const ref = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.from(".page-hero-back", { opacity: 0, x: -14, duration: 0.55 })
+        .from(
+          ".page-hero-eyebrow",
+          { opacity: 0, y: 12, duration: 0.55 },
+          "-=0.3",
+        )
+        .fromTo(
+          ".page-hero-title",
+          { yPercent: 16, opacity: 0, clipPath: "inset(0 0 100% 0)" },
+          {
+            yPercent: 0,
+            opacity: 1,
+            clipPath: "inset(0 0 -14% 0)",
+            duration: 1.05,
+          },
+          "-=0.4",
+        )
+        .from(
+          ".page-hero-copy > *",
+          { opacity: 0, y: 16, duration: 0.6, stagger: 0.08 },
+          "-=0.65",
+        );
+
+      gsap.to(".page-hero-ghost", {
+        xPercent: -12,
+        yPercent: 14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    },
+    { scope: ref },
+  );
+
   return (
-    <header className="relative overflow-hidden border-b border-line pt-14 pb-14 md:pt-20 md:pb-20">
+    <header
+      ref={ref}
+      className="relative overflow-hidden border-b border-line pt-14 pb-14 md:pt-20 md:pb-20"
+    >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 right-0 font-display text-[22vw] leading-none text-foreground/[0.025] uppercase select-none"
+        className="page-hero-ghost pointer-events-none absolute -top-24 right-0 font-display text-[22vw] leading-none text-foreground/[0.025] uppercase select-none"
       >
         {label}
       </div>
       <div className="container-site relative">
         <Link
           href="/"
-          className="group mb-10 inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
+          className="page-hero-back group mb-10 inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
         >
           <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
           back to home
@@ -33,16 +85,16 @@ export function PageHero({
 
         <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
           <div>
-            <div className="mb-5 flex items-center gap-3 font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase">
+            <div className="page-hero-eyebrow mb-5 flex items-center gap-3 font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase">
               <span className="text-accent">{index}.</span>
               <span className="h-px w-8 bg-line-strong" />
               <span>{label}</span>
             </div>
-            <h1 className="display-xl text-[clamp(3rem,8.5vw,8rem)] text-balance">
+            <h1 className="page-hero-title display-xl text-[clamp(3rem,8.5vw,8rem)] text-balance">
               {title}
             </h1>
           </div>
-          <div className="space-y-5">
+          <div className="page-hero-copy space-y-5">
             <p className="max-w-xl text-sm leading-relaxed text-muted md:text-base">
               {description}
             </p>

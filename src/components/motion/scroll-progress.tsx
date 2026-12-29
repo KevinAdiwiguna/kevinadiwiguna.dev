@@ -1,41 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef } from "react";
+import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const next = scrollable > 0 ? window.scrollY / scrollable : 0;
-      setProgress(Math.min(Math.max(next, 0), 1));
-      frame = 0;
-    };
+  useGSAP(() => {
+    const bar = barRef.current;
+    if (!bar) return;
 
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(update);
-    };
+    if (prefersReducedMotion()) {
+      gsap.set(bar, { scaleX: 1 });
+      return;
+    }
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
+    gsap.set(bar, { scaleX: 0, transformOrigin: "left center" });
+    gsap.to(bar, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.body,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.35,
+      },
+    });
+  });
 
   return (
     <div aria-hidden className="fixed inset-x-0 top-16 z-40 h-px bg-line/40">
-      <div
-        className="h-full origin-left bg-accent transition-transform duration-150 ease-out"
-        style={{ transform: `scaleX(${progress})` }}
-      />
+      <div ref={barRef} className="h-full origin-left bg-accent" />
     </div>
   );
 }

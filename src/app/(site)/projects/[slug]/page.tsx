@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TiptapRenderer } from "@/components/blog/tiptap-renderer";
+import { ArticleReveal } from "@/components/motion/article-reveal";
 import { formatDate } from "@/lib/content";
 import { getProjectBySlug, getProjects } from "@/lib/data/projects";
 
@@ -202,7 +203,9 @@ async function ProjectDetail({ params }: PageParams) {
           </aside>
 
           <article className="min-w-0">
-            <TiptapRenderer content={project.description} />
+            <ArticleReveal>
+              <TiptapRenderer content={project.description} />
+            </ArticleReveal>
           </article>
         </div>
 

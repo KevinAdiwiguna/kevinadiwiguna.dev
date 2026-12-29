@@ -17,6 +17,7 @@ const levelClasses: Record<ContributionDay["level"], string> = {
 
 export function ContributionGraph({ data }: { data: ContributionDay[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const statRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [selected, setSelected] = useState<ContributionDay>(
     data[data.length - 1] ?? { date: "", count: 0, level: 0 },
   );
@@ -75,30 +76,46 @@ export function ContributionGraph({ data }: { data: ContributionDay[] }) {
     () => {
       if (prefersReducedMotion()) return;
 
+      const trigger = {
+        trigger: ref.current,
+        start: "top 84%",
+        once: true,
+      } as const;
+
+      // Wave-in: cells pop in column by column with a soft overshoot.
       gsap.from(".contrib-cell", {
         opacity: 0,
-        scale: 0.55,
-        duration: 0.45,
-        ease: "power2.out",
-        stagger: { each: 0.0018, from: "start" },
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 84%",
-          once: true,
-        },
+        scale: 0.4,
+        duration: 0.55,
+        ease: "back.out(1.8)",
+        stagger: { each: 0.0016, from: "start" },
+        scrollTrigger: trigger,
       });
 
       gsap.from(".contrib-stat", {
         opacity: 0,
-        y: 16,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 84%",
-          once: true,
-        },
+        y: 18,
+        duration: 0.65,
+        stagger: 0.09,
+        ease: "expo.out",
+        scrollTrigger: trigger,
+      });
+
+      // Count-up the summary numbers once they scroll into view.
+      const numbers = [stats.total, stats.currentStreak, stats.longestStreak];
+      statRefs.current.forEach((element, index) => {
+        if (!element) return;
+        const counter = { value: 0 };
+        gsap.to(counter, {
+          value: numbers[index] ?? 0,
+          duration: 1.5,
+          ease: "power2.out",
+          delay: 0.15 + index * 0.1,
+          scrollTrigger: trigger,
+          onUpdate: () => {
+            element.textContent = String(Math.round(counter.value));
+          },
+        });
       });
     },
     { scope: ref },
@@ -111,18 +128,29 @@ export function ContributionGraph({ data }: { data: ContributionDay[] }) {
           icon={<Activity className="size-3.5" />}
           label="contributions"
           value={stats.total}
+          valueRef={(node) => {
+            statRefs.current[0] = node;
+          }}
           hint="last 12 months"
         />
         <Stat
           icon={<Flame className="size-3.5" />}
           label="current streak"
-          value={`${stats.currentStreak}d`}
+          value={stats.currentStreak}
+          suffix="d"
+          valueRef={(node) => {
+            statRefs.current[1] = node;
+          }}
           hint="consecutive days"
         />
         <Stat
           icon={<Terminal className="size-3.5" />}
           label="longest streak"
-          value={`${stats.longestStreak}d`}
+          value={stats.longestStreak}
+          suffix="d"
+          valueRef={(node) => {
+            statRefs.current[2] = node;
+          }}
           hint="all-time run"
         />
       </div>
@@ -202,11 +230,15 @@ function Stat({
   icon,
   label,
   value,
+  suffix = "",
+  valueRef,
   hint,
 }: {
   icon: React.ReactNode;
   label: string;
-  value: string | number;
+  value: number;
+  suffix?: string;
+  valueRef?: (node: HTMLSpanElement | null) => void;
   hint: string;
 }) {
   return (
@@ -218,9 +250,10 @@ function Stat({
         <p className="font-mono text-[0.55rem] tracking-[0.14em] text-muted uppercase">
           {label}
         </p>
-        <p className="mt-0.5 flex items-baseline gap-2 font-mono text-lg text-foreground">
-          {value}
-          <span className="text-[0.5rem] tracking-[0.08em] text-muted/70 uppercase">
+        <p className="mt-0.5 flex items-baseline gap-0.5 font-mono text-lg text-foreground">
+          <span ref={valueRef}>{value}</span>
+          {suffix ? <span>{suffix}</span> : null}
+          <span className="ml-1.5 text-[0.5rem] tracking-[0.08em] text-muted/70 uppercase">
             {hint}
           </span>
         </p>

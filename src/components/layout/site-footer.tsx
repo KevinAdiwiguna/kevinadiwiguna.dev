@@ -1,15 +1,67 @@
+"use client";
+
 import { ArrowUpRight, Briefcase, Code2, Mail } from "lucide-react";
 import Link from "next/link";
+import { useRef } from "react";
+import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
+import { Marquee } from "@/components/motion/marquee";
 import { navItems, siteConfig } from "@/lib/content";
 
+const STACK = [
+  "Next.js",
+  "TypeScript",
+  "PostgreSQL",
+  "Prisma",
+  "Three.js",
+  "GSAP",
+];
+
 export function SiteFooter() {
+  const ref = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+
+      const tl = gsap.timeline({
+        defaults: { ease: "expo.out" },
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 84%",
+          once: true,
+        },
+      });
+
+      tl.from(".footer-kicker", { opacity: 0, y: 12, duration: 0.5 })
+        .fromTo(
+          ".footer-title",
+          { yPercent: 26, opacity: 0, clipPath: "inset(0 0 100% 0)" },
+          {
+            yPercent: 0,
+            opacity: 1,
+            clipPath: "inset(0 0 -14% 0)",
+            duration: 0.95,
+          },
+          "-=0.25",
+        )
+        .from(
+          ".footer-link",
+          { opacity: 0, y: 16, duration: 0.5, stagger: 0.03 },
+          "-=0.62",
+        )
+        .from(".footer-marquee", { opacity: 0, y: 22, duration: 0.75 }, "-=0.5")
+        .from(".footer-bottom", { opacity: 0, duration: 0.5 }, "-=0.4");
+    },
+    { scope: ref },
+  );
+
   return (
-    <footer className="relative border-t border-line bg-surface/30">
+    <footer ref={ref} className="relative border-t border-line bg-surface/30">
       <div className="container-site py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-6">
-            <p className="terminal-line">{"// next move"}</p>
-            <h2 className="display-xl text-[clamp(3.4rem,9vw,8.5rem)]">
+            <p className="footer-kicker terminal-line">{"// next move"}</p>
+            <h2 className="footer-title display-xl text-[clamp(3.4rem,9vw,8.5rem)]">
               Let&apos;s build
               <br />
               <span className="text-accent">something</span> real.
@@ -33,7 +85,7 @@ export function SiteFooter() {
                   <li key={item.index}>
                     <Link
                       href={item.href}
-                      className="group flex items-baseline gap-2 font-mono text-[0.68rem] tracking-[0.08em] text-muted transition-colors hover:text-foreground"
+                      className="footer-link group flex items-baseline gap-2 font-mono text-[0.68rem] tracking-[0.08em] text-muted transition-colors hover:text-foreground"
                     >
                       <span className="text-[0.55rem] opacity-50">
                         {item.index}
@@ -56,7 +108,7 @@ export function SiteFooter() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.08em] text-muted transition-colors hover:text-foreground"
+                      className="footer-link group inline-flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.08em] text-muted transition-colors hover:text-foreground"
                     >
                       {social.label === "GitHub" ? (
                         <Code2 className="size-3.5" />
@@ -72,7 +124,7 @@ export function SiteFooter() {
                 <li>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.08em] text-muted transition-colors hover:text-foreground"
+                    className="footer-link inline-flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.08em] text-muted transition-colors hover:text-foreground"
                   >
                     <Mail className="size-3.5" />
                     email
@@ -83,32 +135,21 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 overflow-hidden border-y border-line py-5">
-          <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
-            {["a", "b"].map((copy) => (
-              <div
-                key={copy}
-                className="flex items-center gap-8 font-display text-3xl tracking-wide text-foreground/20 uppercase md:text-5xl"
-                aria-hidden={copy === "b"}
+        <div className="footer-marquee mt-14 overflow-hidden border-y border-line py-5">
+          <Marquee copyClassName="gap-8 pr-8" speed={30}>
+            {STACK.map((item) => (
+              <span
+                key={item}
+                className="flex items-center gap-8 font-display text-3xl tracking-wide whitespace-nowrap text-foreground/20 uppercase md:text-5xl"
               >
-                <span>Next.js</span>
+                {item}
                 <span className="text-accent/40">✳</span>
-                <span>TypeScript</span>
-                <span className="text-accent/40">✳</span>
-                <span>PostgreSQL</span>
-                <span className="text-accent/40">✳</span>
-                <span>Prisma</span>
-                <span className="text-accent/40">✳</span>
-                <span>Three.js</span>
-                <span className="text-accent/40">✳</span>
-                <span>GSAP</span>
-                <span className="text-accent/40">✳</span>
-              </div>
+              </span>
             ))}
-          </div>
+          </Marquee>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase sm:flex-row sm:items-center sm:justify-between">
+        <div className="footer-bottom mt-8 flex flex-col gap-3 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {siteConfig.shortName} — built in Lombok, Indonesia.</p>
           <p className="flex items-center gap-2">
             <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />

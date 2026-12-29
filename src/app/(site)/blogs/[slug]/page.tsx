@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TiptapRenderer } from "@/components/blog/tiptap-renderer";
+import { ArticleReveal } from "@/components/motion/article-reveal";
 import { formatDate } from "@/lib/content";
 import { getBlogBySlug } from "@/lib/data/blogs";
 
@@ -109,7 +110,9 @@ async function BlogDetail({ params }: PageParams) {
       <div className="container-site pt-10 md:pt-14">
         <div className="grid gap-12 lg:grid-cols-[1fr_0.28fr]">
           <div className="mx-auto w-full max-w-3xl lg:mx-0">
-            <TiptapRenderer content={blog.content} />
+            <ArticleReveal>
+              <TiptapRenderer content={blog.content} />
+            </ArticleReveal>
           </div>
 
           <aside className="hidden lg:block">

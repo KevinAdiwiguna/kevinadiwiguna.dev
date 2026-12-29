@@ -13,18 +13,23 @@ export function BlogList({ blogs }: { blogs: BlogView[] }) {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from(".blog-card", {
-        opacity: 0,
-        y: 30,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 82%",
-          once: true,
+      gsap.fromTo(
+        ".blog-card",
+        { opacity: 0, y: 36, clipPath: "inset(0 0 100% 0)" },
+        {
+          opacity: 1,
+          y: 0,
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.85,
+          stagger: 0.09,
+          ease: "expo.out",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 82%",
+            once: true,
+          },
         },
-      });
+      );
     },
     { scope: ref },
   );

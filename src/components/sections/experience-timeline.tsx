@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   gsap,
   prefersReducedMotion,
@@ -21,6 +21,8 @@ export function ExperienceTimeline({
   const pinRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const activeNumberRef = useRef<HTMLSpanElement>(null);
+  const activeMetaRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   const activeExperience = experiences[active] ?? experiences[0];
@@ -68,22 +70,58 @@ export function ExperienceTimeline({
       });
 
       if (progressRef.current && wrapRef.current) {
-        ScrollTrigger.create({
-          trigger: wrapRef.current,
-          start: "top 60%",
-          end: "bottom bottom",
-          onUpdate: (self) => {
-            if (progressRef.current) {
-              progressRef.current.style.transform = `scaleY(${self.progress})`;
-            }
+        gsap.fromTo(
+          progressRef.current,
+          { scaleY: 0, transformOrigin: "top center" },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapRef.current,
+              start: "top 60%",
+              end: "bottom bottom",
+              scrub: 0.4,
+            },
           },
-        });
+        );
       }
 
       return () => media.revert();
     },
     { scope: wrapRef },
   );
+
+  // Flip the active entry inside the pinned index panel whenever the
+  // scroll position moves to a different role.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run the flip animation when active changes
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    if (!activeNumberRef.current || !activeMetaRef.current) return;
+
+    gsap.fromTo(
+      activeNumberRef.current,
+      { yPercent: 55, opacity: 0, skewY: 5 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        skewY: 0,
+        duration: 0.55,
+        ease: "expo.out",
+        overwrite: true,
+      },
+    );
+    gsap.fromTo(
+      activeMetaRef.current,
+      { y: 10, opacity: 0.15 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: true,
+      },
+    );
+  }, [active]);
 
   return (
     <div
@@ -100,11 +138,14 @@ export function ExperienceTimeline({
             </span>
           </div>
 
-          <div className="mt-8 flex items-start gap-6">
-            <span className="font-display text-[clamp(3.5rem,7vw,6rem)] leading-none text-accent">
+          <div className="mt-8 flex items-start gap-6 overflow-hidden">
+            <span
+              ref={activeNumberRef}
+              className="font-display text-[clamp(3.5rem,7vw,6rem)] leading-none text-accent"
+            >
               {String(active + 1).padStart(2, "0")}
             </span>
-            <div className="min-w-0 pt-2">
+            <div ref={activeMetaRef} className="min-w-0 pt-2">
               <p className="font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
                 currently viewing
               </p>

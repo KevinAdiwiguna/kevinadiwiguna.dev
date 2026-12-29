@@ -22,17 +22,31 @@ export function Hero() {
         .from(".hero-meta", { opacity: 0, y: 14, duration: 0.8, stagger: 0.06 })
         .from(
           ".hero-line-inner",
-          { yPercent: 112, duration: 1.15, stagger: 0.085 },
+          {
+            yPercent: 118,
+            skewY: 4,
+            rotate: 1.5,
+            duration: 1.25,
+            stagger: 0.09,
+          },
           "-=0.5",
         )
         .from(
           ".hero-bottom > *",
-          { opacity: 0, y: 18, duration: 0.7, stagger: 0.08 },
-          "-=0.7",
+          { opacity: 0, y: 22, duration: 0.75, stagger: 0.09 },
+          "-=0.78",
+        )
+        .from(
+          ".hero-outline",
+          { opacity: 0, scale: 1.04, duration: 1.4 },
+          0.15,
         );
 
+      // Scroll-scrubbed depth: headline lifts and scales down while the
+      // outline drifts in the opposite direction.
       gsap.to(".hero-display", {
-        yPercent: -5,
+        yPercent: -11,
+        scale: 0.965,
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
@@ -43,7 +57,7 @@ export function Hero() {
       });
 
       gsap.to(".hero-outline", {
-        xPercent: -12,
+        xPercent: -18,
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
@@ -63,6 +77,61 @@ export function Hero() {
           scrub: true,
         },
       });
+
+      gsap.to(".hero-bottom", {
+        y: -26,
+        opacity: 0.35,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "55% top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      // Subtle pointer parallax on fine pointers only.
+      const media = gsap.matchMedia();
+      media.add("(pointer: fine)", () => {
+        const section = ref.current;
+        if (!section) return;
+
+        const display = section.querySelector<HTMLElement>(".hero-display");
+        const outline = section.querySelector<HTMLElement>(".hero-outline");
+        if (!display || !outline) return;
+
+        const displayX = gsap.quickTo(display, "x", {
+          duration: 0.9,
+          ease: "power3.out",
+        });
+        const outlineY = gsap.quickTo(outline, "y", {
+          duration: 1.1,
+          ease: "power3.out",
+        });
+
+        const onMove = (event: PointerEvent) => {
+          const rect = section.getBoundingClientRect();
+          const nx = (event.clientX - rect.left) / rect.width - 0.5;
+          const ny = (event.clientY - rect.top) / rect.height - 0.5;
+          displayX(nx * -18);
+          outlineY(ny * 26);
+        };
+
+        const onLeave = () => {
+          displayX(0);
+          outlineY(0);
+        };
+
+        section.addEventListener("pointermove", onMove, { passive: true });
+        section.addEventListener("pointerleave", onLeave);
+
+        return () => {
+          section.removeEventListener("pointermove", onMove);
+          section.removeEventListener("pointerleave", onLeave);
+        };
+      });
+
+      return () => media.revert();
     },
     { scope: ref },
   );
