@@ -5,8 +5,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // partialPrefetching requires cacheComponents; disabled for auth dynamic routes
   turbopack: {
     rules: {
       "*.css": {

@@ -1,26 +1,229 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f6f2;
+  --foreground: #202124;
+  --card: #fbfaf7;
+  --card-foreground: #202124;
+  --popover: #fffefb;
+  --popover-foreground: #202124;
+  --primary: #2455d6;
+  --primary-foreground: #ffffff;
+  --secondary: #efeee8;
+  --secondary-foreground: #202124;
+  --muted: #efeee8;
+  --muted-foreground: #6f727a;
+  --accent: #2455d6;
+  --accent-foreground: #ffffff;
+  --destructive: #c0392b;
+  --border: #e5e2da;
+  --input: #d9d5cb;
+  --ring: #2455d6;
+  --surface: #fbfaf7;
+  --ink-soft: #4b4e54;
+  --night: #202124;
+  --paper: #f7f6f2;
+  --radius: 1rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-ink-soft: var(--ink-soft);
+  --color-night: var(--night);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, Cambria, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+
+  ::selection {
+    background: #2455d6;
+    color: #ffffff;
+  }
+
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
+/* ——— Editorial primitives ——— */
+.font-serif-italic {
+  font-family: var(--font-instrument), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.eyebrow-index {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--primary);
+  flex: none;
+}
+
+.display {
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+.hairline {
+  border-color: var(--border);
+}
+
+/* ——— Long-form article typography ——— */
+.article-body {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.article-body > * + * {
+  margin-top: 1.35em;
+}
+
+.article-body h2,
+.article-body h3 {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-top: 2.1em;
+}
+
+.article-body h2 {
+  font-size: 1.6rem;
+}
+
+.article-body h3 {
+  font-size: 1.25rem;
+}
+
+.article-body strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.article-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.25rem;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li::marker {
+  color: var(--primary);
+}
+
+.article-body blockquote {
+  border-left: 2px solid var(--primary);
+  padding-left: 1.25rem;
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.article-body pre {
+  background: var(--night);
+  color: #f2f1ec;
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.article-body code {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--secondary);
+  border-radius: 5px;
+  padding: 0.12em 0.38em;
+}
+
+.article-body pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
