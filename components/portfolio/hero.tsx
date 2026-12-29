@@ -50,7 +50,7 @@ export function HeroSection() {
 
   return (
     <section ref={ref} className="relative overflow-hidden">
-      <div className="mx-auto max-w-[1320px] px-5 pb-10 pt-12 sm:px-8 md:pb-14 md:pt-20">
+      <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-12 sm:px-8 md:pb-14 md:pt-20">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 md:mb-14">
           <p className="hero-meta eyebrow">
             <span className="eyebrow-dot" />
@@ -69,7 +69,7 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <h1 className="hero-title display text-[clamp(2.6rem,6.1vw,5rem)]">
               Building high-performance,{" "}
@@ -85,7 +85,7 @@ export function HeroSection() {
             <div className="hero-cta mt-9 flex flex-wrap items-center gap-3">
               <Link
                 href="/work"
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-primary"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 View selected work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -105,21 +105,21 @@ export function HeroSection() {
                 {/* hairline grid */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-70"
+                  className="pointer-events-none absolute inset-0 opacity-80"
                   style={{
                     backgroundImage:
-                      "linear-gradient(to right, rgba(32,33,36,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(32,33,36,0.045) 1px, transparent 1px)",
+                      "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
                     backgroundSize: "40px 40px",
                   }}
                 />
                 {/* concentric rings */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/20"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/20"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/25"
                 />
 
                 <div className="relative flex items-center justify-between">
@@ -132,7 +132,7 @@ export function HeroSection() {
                 </div>
 
                 <div className="relative flex flex-col items-center text-center">
-                  <div className="grid h-32 w-32 place-items-center rounded-full border border-border bg-background shadow-[0_1px_0_rgba(32,33,36,0.04)] sm:h-36 sm:w-36">
+                  <div className="grid h-32 w-32 place-items-center rounded-full border border-border bg-background sm:h-36 sm:w-36">
                     <span className="font-serif-italic text-6xl leading-none text-primary">
                       KA
                     </span>
@@ -158,8 +158,8 @@ export function HeroSection() {
       </div>
 
       {/* Profile strip */}
-      <div className="border-y border-border bg-card/60">
-        <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-px px-5 sm:px-8 lg:grid-cols-4">
+      <div className="border-y border-border bg-card/50">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-px px-5 sm:px-8 lg:grid-cols-4">
           {profiles.map((p) => (
             <a
               key={p.label}

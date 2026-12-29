@@ -9,7 +9,7 @@ type PageIntroProps = {
 export function PageIntro({ index, label, title, description, children }: PageIntroProps) {
   return (
     <section className="border-b border-border">
-      <div className="mx-auto max-w-[1320px] px-5 pt-14 pb-14 sm:px-8 md:pt-20 md:pb-20">
+      <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-14 sm:px-8 md:pt-20 md:pb-20">
         <p className="eyebrow">
           <span className="eyebrow-index">{index}</span>
           <span aria-hidden="true">/</span>

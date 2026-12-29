@@ -75,7 +75,7 @@ export default async function WritingPage() {
           description="Occasional long-form writing on software architecture, security, databases, and developer experience."
         />
 
-        <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 md:py-20">
+        <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-20">
           <ul className="border-t border-border">
             {posts.map((p) => (
               <Reveal key={p.slug}>

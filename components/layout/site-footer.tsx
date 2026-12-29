@@ -20,7 +20,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">

@@ -58,7 +58,7 @@ export default function AboutPage() {
 
         {/* Bio */}
         <section className="border-b border-border">
-          <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:py-24">
+          <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:py-24">
             <Reveal>
               <div className="relative overflow-hidden rounded-[26px] border border-border bg-card p-3">
                 <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[18px] bg-secondary p-6">
@@ -67,7 +67,7 @@ export default function AboutPage() {
                     className="pointer-events-none absolute inset-0 opacity-70"
                     style={{
                       backgroundImage:
-                        "linear-gradient(to right, rgba(32,33,36,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(32,33,36,0.045) 1px, transparent 1px)",
+                        "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
                       backgroundSize: "40px 40px",
                     }}
                   />
@@ -153,7 +153,7 @@ export default function AboutPage() {
 
         {/* Focus */}
         <section className="border-b border-border">
-          <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 md:py-24">
+          <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-24">
             <Reveal>
               <p className="eyebrow">
                 <span className="eyebrow-index">02</span>
@@ -186,7 +186,7 @@ export default function AboutPage() {
 
         {/* Stack + details */}
         <section>
-          <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_0.8fr] md:gap-16 md:py-24">
+          <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_0.8fr] md:gap-16 md:py-24">
             <div>
               <Reveal>
                 <p className="eyebrow">

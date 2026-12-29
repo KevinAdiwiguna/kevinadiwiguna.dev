@@ -92,7 +92,7 @@ export default async function ProjectDetailPage({
       <SiteHeader />
       <main className="flex-1">
         <section className="border-b border-border">
-          <div className="mx-auto max-w-[1320px] px-5 pt-12 pb-14 sm:px-8 md:pt-16 md:pb-20">
+          <div className="mx-auto max-w-[1200px] px-5 pt-12 pb-14 sm:px-8 md:pt-16 md:pb-20">
             <Link
               href="/work"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -140,7 +140,7 @@ export default async function ProjectDetailPage({
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_0.85fr] md:gap-16 md:py-20">
+        <section className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_0.85fr] md:gap-16 md:py-20">
           <div>
             <p className="eyebrow">Overview</p>
             <h2 className="display mt-4 text-3xl md:text-4xl">

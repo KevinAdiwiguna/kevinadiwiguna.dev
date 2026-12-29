@@ -78,7 +78,7 @@ export default async function WorkPage() {
           description="A collection of shipped products and systems — from real-time computer vision to enterprise platforms."
         />
 
-        <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 md:py-20">
+        <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-20">
           <div className="grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-14">
             {projects.map((p) => (
               <Reveal key={p.slug} className="h-full">

@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="border-b border-border">
-        <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-foreground text-[11px] font-medium text-background">
               KA
@@ -56,30 +56,30 @@ export default function AdminLoginPage() {
 
       <main className="flex flex-1 items-center justify-center px-5 py-16">
         <div className="grid w-full max-w-4xl overflow-hidden rounded-[28px] border border-border bg-card md:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative hidden flex-col justify-between overflow-hidden bg-night p-8 text-paper md:flex">
+          <div className="relative hidden flex-col justify-between overflow-hidden bg-secondary p-8 md:flex">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10"
+              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-primary/15"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-white/10"
+              className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-primary/15"
             />
-            <p className="relative font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
+            <p className="relative font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Admin studio
             </p>
             <div className="relative">
-              <p className="font-serif-italic text-[3.4rem] leading-none text-[#9fb4ff]">
+              <p className="font-serif-italic text-[3.4rem] leading-none text-primary">
                 KA
               </p>
               <h1 className="mt-4 text-2xl font-medium leading-snug tracking-tight">
                 Manage the work &amp; writing.
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-white/60">
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 A private space to publish projects, articles, and site content.
               </p>
             </div>
-            <p className="relative font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+            <p className="relative font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               kevinadiwiguna.dev
             </p>
           </div>

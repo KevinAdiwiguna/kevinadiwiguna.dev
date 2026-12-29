@@ -56,7 +56,7 @@ export default function Home() {
 
         {/* 01 — Expertise */}
         <section id="expertise" className="border-b border-border">
-          <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-28">
+          <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 md:py-28">
             <Reveal>
               <SectionHeading
                 index="01"
@@ -100,7 +100,7 @@ export default function Home() {
 
         {/* 02 — Selected work */}
         <section id="work" className="border-b border-border">
-          <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-28">
+          <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 md:py-28">
             <Reveal>
               <SectionHeading
                 index="02"
@@ -183,7 +183,7 @@ export default function Home() {
 
         {/* 03 — Writing */}
         <section id="writing" className="border-b border-border">
-          <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-28">
+          <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 md:py-28">
             <Reveal>
               <SectionHeading
                 index="03"
@@ -237,45 +237,45 @@ export default function Home() {
 
         {/* 04 — Contact */}
         <section id="contact" className="py-16 md:py-24">
-          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <Reveal>
-              <div className="relative overflow-hidden rounded-[32px] bg-night px-6 py-12 text-paper sm:px-10 md:px-14 md:py-16">
+              <div className="relative overflow-hidden rounded-[28px] border border-border bg-card px-6 py-12 sm:px-10 md:px-14 md:py-16">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10"
+                  className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-primary/15"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-8 -top-8 h-52 w-52 rounded-full border border-white/10"
+                  className="pointer-events-none absolute -right-8 -top-8 h-52 w-52 rounded-full border border-primary/15"
                 />
 
                 <div className="relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                   <div>
-                    <p className="eyebrow !text-white/55">
-                      <span className="text-[#9fb4ff]">04</span>
+                    <p className="eyebrow">
+                      <span className="eyebrow-index">04</span>
                       <span aria-hidden="true">/</span>
                       <span>Collaboration</span>
                     </p>
                     <h2 className="display mt-5 text-[2.2rem] sm:text-[2.8rem] md:text-[3.2rem]">
                       Let&apos;s work{" "}
-                      <span className="font-serif-italic text-[#9fb4ff]">together.</span>
+                      <span className="font-serif-italic text-primary">together.</span>
                     </h2>
-                    <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
+                    <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground">
                       Have a project inquiry, a product idea, or an engineering
                       challenge worth solving? I&apos;m open to freelance work,
                       collaborations, and open-source contributions.
                     </p>
 
-                    <div className="mt-9 space-y-3 text-sm text-white/80">
+                    <div className="mt-9 space-y-3 text-sm text-ink-soft">
                       <a
                         href="mailto:me@kevinadiwiguna.dev"
-                        className="flex items-center gap-3 transition-colors hover:text-white"
+                        className="flex items-center gap-3 transition-colors hover:text-foreground"
                       >
-                        <Mail className="h-4 w-4 text-[#9fb4ff]" />
+                        <Mail className="h-4 w-4 text-primary" />
                         me@kevinadiwiguna.dev
                       </a>
                       <p className="flex items-center gap-3">
-                        <MapPin className="h-4 w-4 text-[#9fb4ff]" />
+                        <MapPin className="h-4 w-4 text-primary" />
                         Mataram, Lombok, Indonesia
                       </p>
                     </div>
@@ -291,7 +291,7 @@ export default function Home() {
                           href={s.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-white/75 transition-colors hover:border-white/40 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs text-ink-soft transition-colors hover:border-primary/50 hover:text-foreground"
                         >
                           {s.label}
                           <ArrowUpRight className="h-3 w-3" />
@@ -300,7 +300,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="rounded-[22px] bg-paper p-6 text-foreground sm:p-7">
+                  <div className="rounded-[20px] border border-border bg-background p-6 sm:p-7">
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                       Send a message
                     </p>
