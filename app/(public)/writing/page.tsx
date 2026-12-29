@@ -26,20 +26,30 @@ type ArticleCard = {
   readingTime: number;
 };
 
+type DbPostRow = {
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  publishedAt: Date | null;
+  readingTime: number | null;
+};
+
 export default async function WritingPage() {
-  let dbPosts: Awaited<ReturnType<typeof prisma.blogPost.findMany>> = [];
+  let dbPosts: DbPostRow[] = [];
   try {
-    dbPosts = await prisma.blogPost.findMany({
+    const rows: DbPostRow[] = await prisma.blogPost.findMany({
       where: { status: "published" },
       orderBy: { publishedAt: "desc" },
+      select: { slug: true, title: true, excerpt: true, publishedAt: true, readingTime: true },
     });
+    dbPosts = rows;
   } catch {
     dbPosts = [];
   }
 
   const posts: ArticleCard[] =
     dbPosts.length > 0
-      ? dbPosts.map((p, i) => ({
+      ? dbPosts.map((p: DbPostRow, i: number) => ({
           slug: p.slug,
           index: String(i + 1).padStart(2, "0"),
           title: p.title,

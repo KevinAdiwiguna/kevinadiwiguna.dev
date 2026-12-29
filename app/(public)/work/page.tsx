@@ -28,20 +28,30 @@ type ProjectCard = {
   tone: "light" | "dark" | "blue";
 };
 
+type DbProjectRow = {
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: Date | null;
+  createdAt: Date;
+};
+
 export default async function WorkPage() {
-  let dbProjects: Awaited<ReturnType<typeof prisma.project.findMany>> = [];
+  let dbProjects: DbProjectRow[] = [];
   try {
-    dbProjects = await prisma.project.findMany({
+    const rows: DbProjectRow[] = await prisma.project.findMany({
       where: { status: "published" },
       orderBy: { createdAt: "desc" },
+      select: { slug: true, title: true, description: true, publishedAt: true, createdAt: true },
     });
+    dbProjects = rows;
   } catch {
     dbProjects = [];
   }
 
   const projects: ProjectCard[] =
     dbProjects.length > 0
-      ? dbProjects.map((p, i) => ({
+      ? dbProjects.map((p: DbProjectRow, i: number) => ({
           slug: p.slug,
           index: String(i + 1).padStart(2, "0"),
           title: p.title,
