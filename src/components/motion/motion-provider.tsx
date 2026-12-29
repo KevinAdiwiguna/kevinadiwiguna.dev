@@ -6,6 +6,31 @@ import { gsap, ScrollTrigger } from "./gsap";
 import { scrollToTarget, setLenis } from "./lenis-store";
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
+  // Content streams in via Suspense (projects, writing, timeline). Whenever
+  // the document height settles or fonts finish loading, refresh ScrollTrigger
+  // so pinned/scrubbed sections don't keep stale offsets.
+  useEffect(() => {
+    let timeout: number | undefined;
+
+    const refresh = () => {
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(() => ScrollTrigger.refresh(), 140);
+    };
+
+    const observer = new ResizeObserver(refresh);
+    observer.observe(document.body);
+    window.addEventListener("load", refresh);
+    if (document.fonts) {
+      void document.fonts.ready.then(refresh).catch(() => undefined);
+    }
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", refresh);
+      window.clearTimeout(timeout);
+    };
+  }, []);
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches) return;

@@ -18,7 +18,6 @@ export function ExperienceTimeline({
   experiences: ExperienceView[];
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
   const activeNumberRef = useRef<HTMLSpanElement>(null);
@@ -31,20 +30,9 @@ export function ExperienceTimeline({
     () => {
       if (prefersReducedMotion()) return;
 
-      const media = gsap.matchMedia();
-
-      media.add("(min-width: 1024px)", () => {
-        if (pinRef.current && wrapRef.current) {
-          ScrollTrigger.create({
-            trigger: wrapRef.current,
-            start: "top 120px",
-            end: "bottom bottom-=100",
-            pin: pinRef.current,
-            pinSpacing: false,
-          });
-        }
-      });
-
+      // The left index panel sticks via CSS (position: sticky) inside the
+      // timeline wrapper — no GSAP pin math to go stale when Suspense content
+      // above the section changes the document height.
       itemRefs.current.forEach((element, index) => {
         if (!element) return;
 
@@ -85,8 +73,6 @@ export function ExperienceTimeline({
           },
         );
       }
-
-      return () => media.revert();
     },
     { scope: wrapRef },
   );
@@ -128,7 +114,7 @@ export function ExperienceTimeline({
       ref={wrapRef}
       className="relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
     >
-      <div ref={pinRef} className="self-start lg:pt-4">
+      <div className="self-start lg:sticky lg:top-24">
         <div className="relative overflow-hidden rounded-[22px] border border-line bg-surface/50 p-6 md:p-8">
           <div className="flex items-center justify-between font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
             <span>Timeline</span>
