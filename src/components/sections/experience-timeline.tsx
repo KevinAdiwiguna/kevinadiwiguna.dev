@@ -129,9 +129,9 @@ export function ExperienceTimeline({
       className="relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
     >
       <div ref={pinRef} className="self-start lg:pt-4">
-        <div className="relative overflow-hidden rounded-sm border border-line bg-surface/50 p-6 md:p-8">
-          <div className="flex items-center justify-between font-mono text-[0.55rem] tracking-[0.14em] text-muted uppercase">
-            <span>timeline.active</span>
+        <div className="relative overflow-hidden rounded-[22px] border border-line bg-surface/50 p-6 md:p-8">
+          <div className="flex items-center justify-between font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
+            <span>Timeline</span>
             <span className="text-accent">
               {String(active + 1).padStart(2, "0")} /{" "}
               {String(experiences.length).padStart(2, "0")}
@@ -147,7 +147,7 @@ export function ExperienceTimeline({
             </span>
             <div ref={activeMetaRef} className="min-w-0 pt-2">
               <p className="font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
-                currently viewing
+                Currently viewing
               </p>
               <p className="mt-1 text-lg leading-tight font-medium">
                 {activeExperience?.company}
@@ -191,11 +191,8 @@ export function ExperienceTimeline({
             </div>
           </div>
 
-          <p className="mt-8 border-t border-line pt-4 font-mono text-[0.55rem] leading-relaxed tracking-[0.08em] text-muted/70 uppercase">
-            $ cat ./history
-            <br />
-            <span className="text-accent">↳</span> scrolling through{" "}
-            {experiences.length} entries
+          <p className="mt-8 border-t border-line pt-4 font-mono text-[0.58rem] leading-relaxed tracking-[0.08em] text-muted uppercase">
+            {experiences.length} entries · 2021 — present
           </p>
         </div>
       </div>
@@ -222,7 +219,7 @@ export function ExperienceTimeline({
             />
             <article
               className={cn(
-                "rounded-sm border p-5 transition-colors duration-300 md:p-6",
+                "rounded-[22px] border p-5 transition-colors duration-300 md:p-6",
                 index === active
                   ? "border-accent/30 bg-surface/80"
                   : "border-line bg-surface/40",
@@ -263,7 +260,7 @@ export function ExperienceTimeline({
                       key={highlight}
                       className="flex gap-2 font-mono text-[0.62rem] leading-relaxed tracking-[0.02em] text-muted/80"
                     >
-                      <span className="text-accent">↳</span>
+                      <span className="mt-[0.45em] size-1 shrink-0 rounded-full bg-accent" />
                       {highlight}
                     </li>
                   ))}
@@ -271,8 +268,8 @@ export function ExperienceTimeline({
               ) : null}
 
               <div className="mt-5 flex items-center justify-between border-t border-line pt-3">
-                <span className="font-mono text-[0.52rem] tracking-[0.12em] text-muted/60 uppercase">
-                  {experience.current ? "status: active" : "status: archived"}
+                <span className="font-mono text-[0.55rem] tracking-[0.12em] text-muted uppercase">
+                  {experience.current ? "Active" : "Archived"}
                 </span>
                 {experience.url ? (
                   <a
@@ -281,7 +278,7 @@ export function ExperienceTimeline({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-mono text-[0.55rem] tracking-[0.1em] text-muted uppercase transition-colors hover:text-accent"
                   >
-                    visit
+                    Visit
                     <ArrowUpRight className="size-3" />
                   </a>
                 ) : null}

@@ -15,6 +15,8 @@ import {
 import { navItems, siteConfig } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+const primaryNav = navItems.slice(0, 7);
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -148,47 +150,40 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-background/70 backdrop-blur-xl"
+        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-background/85 backdrop-blur-xl"
       >
         <div className="container-site flex h-16 items-center justify-between gap-6">
           <Link
             href="/"
-            className="group flex items-center gap-3"
+            className="text-[15px] font-medium tracking-tight text-foreground"
             aria-label="Kevin Adiwiguna — home"
           >
-            <span className="flex size-7 items-center justify-center border border-accent/50 font-mono text-[0.6rem] text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
-              KA
-            </span>
-            <span className="hidden font-mono text-[0.65rem] tracking-[0.14em] text-foreground/80 uppercase sm:inline">
-              kevin@dev
-              <span className="text-muted">:~$</span>
-            </span>
+            Kevin Adiwiguna
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-7 lg:flex"
           >
-            {navItems.slice(0, 7).map((item) => {
+            {primaryNav.map((item) => {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.href.replace("/#", "/"));
+                  : item.href.startsWith("/#")
+                    ? false
+                    : pathname.startsWith(item.href.replace("/#", "/"));
 
               return (
                 <Link
                   key={item.index}
                   href={item.href}
                   className={cn(
-                    "group relative flex items-baseline gap-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors",
+                    "group relative text-sm transition-colors",
                     isActive
-                      ? "text-accent"
+                      ? "text-foreground"
                       : "text-muted hover:text-foreground",
                   )}
                 >
-                  <span className="text-[0.52rem] opacity-60">
-                    {item.index}.
-                  </span>
                   {item.label}
                   <span
                     aria-hidden
@@ -204,19 +199,15 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase xl:flex">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
-              status: online
-            </div>
+          <div className="flex items-center gap-2">
             <CommandPaletteTrigger />
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="flex size-9 items-center justify-center border border-line text-foreground transition-colors hover:border-accent hover:text-accent lg:hidden"
+              className="-mr-2 grid size-10 place-items-center text-foreground lg:hidden"
               aria-label="Open menu"
             >
-              <Menu className="size-4" />
+              <Menu className="size-5" />
             </button>
           </div>
         </div>
@@ -230,17 +221,17 @@ export function SiteHeader() {
           aria-modal="true"
           aria-label="Menu"
         >
-          <div className="mobile-menu-brand flex h-16 items-center justify-between border-b border-line px-5">
-            <span className="font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">
-              navigation
+          <div className="mobile-menu-brand container-site flex h-16 items-center justify-between border-b border-line">
+            <span className="text-[15px] font-medium tracking-tight">
+              Kevin Adiwiguna
             </span>
             <button
               type="button"
               onClick={closeMenu}
-              className="flex size-9 items-center justify-center border border-line hover:border-accent hover:text-accent"
+              className="-mr-2 grid size-10 place-items-center text-foreground"
               aria-label="Close menu"
             >
-              <X className="size-4" />
+              <X className="size-5" />
             </button>
           </div>
           <nav className="container-site flex flex-1 flex-col justify-center gap-1">
@@ -249,25 +240,25 @@ export function SiteHeader() {
                 key={item.index}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="group flex items-baseline gap-4 overflow-hidden border-b border-line py-3.5"
+                className="group flex items-baseline gap-4 overflow-hidden border-b border-line py-3"
               >
-                <span className="font-mono text-[0.62rem] text-muted">
-                  {item.index}.
+                <span className="font-mono text-[0.62rem] text-accent">
+                  {item.index}
                 </span>
-                <span className="mobile-menu-link font-display text-4xl tracking-tight uppercase transition-colors group-hover:text-accent">
+                <span className="mobile-menu-link text-2xl font-medium tracking-tight transition-colors group-hover:text-accent">
                   {item.label}
                 </span>
-                <span className="mobile-menu-link ml-auto font-mono text-[0.55rem] tracking-[0.1em] text-muted/60 uppercase">
+                <span className="mobile-menu-link ml-auto font-mono text-[0.58rem] tracking-[0.1em] text-muted uppercase">
                   {item.command}
                 </span>
               </Link>
             ))}
           </nav>
-          <div className="mobile-menu-foot flex items-center justify-between border-t border-line px-5 py-4 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
+          <div className="mobile-menu-foot container-site flex items-center justify-between border-t border-line py-4 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
             <LocalClock />
             <a
               href={`mailto:${siteConfig.email}`}
-              className="hover:text-accent"
+              className="normal-case tracking-normal hover:text-accent"
             >
               {siteConfig.email}
             </a>

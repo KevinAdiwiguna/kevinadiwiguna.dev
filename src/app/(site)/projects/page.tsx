@@ -15,16 +15,14 @@ export default function ProjectsPage() {
     <>
       <PageHero
         index="04"
-        label="projects"
+        label="Projects"
         title={
           <>
-            All
-            <br />
-            projects.
+            All <span className="font-serif-italic text-accent">projects.</span>
           </>
         }
         description="A public archive of shipped work — institutional platforms, reservation systems, computer vision, and studio projects. Hover a row for a preview, open one for the full case study."
-        meta={["full-stack", "institutional", "product", "oss"]}
+        meta={["Full-stack", "Institutional", "Product", "OSS"]}
       />
       <section className="container-site py-14 md:py-20">
         <Suspense
@@ -43,8 +41,8 @@ async function ProjectsArchive() {
   const projects = await getProjects();
   return (
     <>
-      <div className="mb-8 flex items-center justify-between border-b border-line pb-3 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
-        <span>$ ls ./projects --all</span>
+      <div className="mb-8 flex items-center justify-between border-b border-line pb-4 font-mono text-[0.62rem] tracking-[0.12em] text-muted uppercase">
+        <span>All work</span>
         <span>{String(projects.length).padStart(2, "0")} entries</span>
       </div>
       <ProjectList projects={projects} />

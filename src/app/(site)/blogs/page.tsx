@@ -15,16 +15,15 @@ export default function BlogsPage() {
     <>
       <PageHero
         index="05"
-        label="writing"
+        label="Writing"
         title={
           <>
-            Technical
-            <br />
-            writing.
+            Technical{" "}
+            <span className="font-serif-italic text-accent">writing.</span>
           </>
         }
         description="Long-form notes from the workbench: architecture decisions, motion engineering, computer vision, and the details that only surface in production."
-        meta={["engineering", "motion", "postgres", "next.js"]}
+        meta={["Engineering", "Motion", "Postgres", "Next.js"]}
       />
       <section className="container-site py-14 md:py-20">
         <Suspense
@@ -43,9 +42,9 @@ async function BlogsArchive() {
   const blogs = await getBlogs();
   return (
     <>
-      <div className="mb-8 flex items-center justify-between border-b border-line pb-3 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
-        <span>$ cat ./writing --all</span>
-        <span>{String(blogs.length).padStart(2, "0")} articles</span>
+      <div className="mb-8 flex items-center justify-between border-b border-line pb-4 font-mono text-[0.62rem] tracking-[0.12em] text-muted uppercase">
+        <span>All articles</span>
+        <span>{String(blogs.length).padStart(2, "0")} entries</span>
       </div>
       <BlogList blogs={blogs} />
     </>

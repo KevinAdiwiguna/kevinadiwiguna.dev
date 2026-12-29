@@ -59,26 +59,27 @@ async function BlogDetail({ params }: PageParams) {
             className="group mb-10 inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
           >
             <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
-            cd ../writing
+            All writing
           </Link>
 
           <div className="max-w-4xl">
-            <div className="mb-5 flex flex-wrap items-center gap-4 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
-              <span className="text-accent">$ cat article.md</span>
-              <span className="h-px w-6 bg-line-strong" />
+            <div className="eyebrow mb-6">
+              <span className="eyebrow-index">Article</span>
+              <span aria-hidden>/</span>
               <span>
-                {blog.publishedAt ? formatDate(blog.publishedAt) : "draft"}
+                {blog.publishedAt ? formatDate(blog.publishedAt) : "Draft"}
               </span>
-              <span className="flex items-center gap-1.5">
+              <span aria-hidden>/</span>
+              <span className="inline-flex items-center gap-1.5">
                 <Clock className="size-3" />
                 {blog.readingTime} min read
               </span>
             </div>
 
-            <h1 className="text-[clamp(2.2rem,5.5vw,4.6rem)] leading-[1.02] font-medium tracking-tight text-balance">
+            <h1 className="display-xl text-[clamp(2.2rem,5.2vw,4rem)]">
               {blog.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
+            <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-foreground/70 md:text-base">
               {blog.excerpt}
             </p>
 
@@ -102,7 +103,7 @@ async function BlogDetail({ params }: PageParams) {
           <img
             src={blog.coverUrl}
             alt={blog.title}
-            className="aspect-[16/8] w-full rounded-sm border border-line object-cover"
+            className="aspect-[16/8] w-full rounded-[24px] border border-line object-cover"
           />
         </div>
       ) : null}
@@ -118,7 +119,7 @@ async function BlogDetail({ params }: PageParams) {
           <aside className="hidden lg:block">
             <div className="sticky top-28 space-y-6 border-l border-line pl-6">
               <div>
-                <p className="terminal-line">{"// meta"}</p>
+                <p className="eyebrow">Details</p>
                 <dl className="mt-3 space-y-2 font-mono text-[0.55rem] tracking-[0.06em] uppercase">
                   <div className="flex justify-between gap-2 border-b border-line pb-2">
                     <dt className="text-muted">words</dt>
@@ -156,7 +157,7 @@ async function BlogDetail({ params }: PageParams) {
             className="group inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
           >
             <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
-            back to writing
+            Back to all writing
           </Link>
         </div>
       </div>

@@ -23,38 +23,43 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { index: "01", label: "home", href: "/", command: "whoami" },
+  { index: "01", label: "Home", href: "/", command: "Introduction" },
   {
     index: "02",
-    label: "graph",
+    label: "Graph",
     href: "/#graph",
-    command: "git log --activity",
+    command: "Contribution graph",
   },
-  { index: "03", label: "tech", href: "/#tech", command: "cat ~/.skills" },
+  { index: "03", label: "Tech", href: "/#tech", command: "Tech stack" },
   {
     index: "04",
-    label: "projects",
+    label: "Projects",
     href: "/projects",
-    command: "ls ./projects",
+    command: "Selected projects",
   },
-  { index: "05", label: "blogs", href: "/blogs", command: "cat ./writing" },
+  {
+    index: "05",
+    label: "Writing",
+    href: "/blogs",
+    command: "Articles & notes",
+  },
   {
     index: "06",
-    label: "experience",
+    label: "Experience",
     href: "/experience",
-    command: "cat ./history",
+    command: "Career timeline",
   },
   {
     index: "07",
-    label: "contact",
+    label: "Contact",
     href: "/#contact",
-    command: "ssh adiwigunakevin@gmail.com",
+    command: "Get in touch",
   },
   {
     index: "08",
-    label: "dashboard",
+    label: "Dashboard",
     href: "/dashboard",
-    command: "sudo ./admin",
+    command: "Admin studio",
   },
 ];
 

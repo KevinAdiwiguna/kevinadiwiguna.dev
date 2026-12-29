@@ -47,7 +47,6 @@ async function ProjectDetail({ params }: PageParams) {
 
   const index = projects.findIndex((item) => item.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
-  const hue = 70 + Math.max(index, 0) * 47;
 
   return (
     <>
@@ -58,42 +57,49 @@ async function ProjectDetail({ params }: PageParams) {
             className="group mb-10 inline-flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
           >
             <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" />
-            cd ../projects
+            All projects
           </Link>
 
           <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
             <div>
-              <div className="mb-4 flex items-center gap-3 font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase">
-                <span className="text-accent">
-                  {String(Math.max(index + 1, 1)).padStart(2, "0")}.
+              <div className="eyebrow mb-5">
+                <span className="eyebrow-index">
+                  {String(Math.max(index + 1, 1)).padStart(2, "0")}
                 </span>
-                <span className="h-px w-8 bg-line-strong" />
-                <span>case study</span>
-                <span className="text-muted/50">/ {project.year}</span>
+                <span aria-hidden className="h-px w-8 bg-line-strong" />
+                <span>Case study</span>
+                <span aria-hidden>/</span>
+                <span>{project.year}</span>
               </div>
-              <h1 className="display-xl text-[clamp(2.8rem,7.5vw,7rem)] text-balance">
+              <h1 className="display-xl text-[clamp(2.4rem,5.6vw,4.6rem)]">
                 {project.title}
               </h1>
-              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
+              <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-foreground/70 md:text-base">
                 {project.summary}
               </p>
             </div>
 
             <div className="space-y-5">
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line font-mono text-[0.55rem] tracking-[0.1em] uppercase">
-                <div className="bg-surface p-3">
-                  <p className="text-muted/60">role</p>
-                  <p className="mt-1 text-foreground/85 normal-case">
-                    {project.role}
+              <div className="overflow-hidden rounded-[20px] border border-line bg-surface/60 p-5 text-sm">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <p className="font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
+                      Role
+                    </p>
+                    <p className="mt-1.5 text-foreground/85">{project.role}</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
+                      Year
+                    </p>
+                    <p className="mt-1.5 text-foreground/85">{project.year}</p>
+                  </div>
+                </div>
+                <div className="mt-4 border-t border-line pt-4">
+                  <p className="font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
+                    Stack
                   </p>
-                </div>
-                <div className="bg-surface p-3">
-                  <p className="text-muted/60">year</p>
-                  <p className="mt-1 text-foreground/85">{project.year}</p>
-                </div>
-                <div className="col-span-2 bg-surface p-3">
-                  <p className="text-muted/60">stack</p>
-                  <p className="mt-1 leading-relaxed text-foreground/85 normal-case">
+                  <p className="mt-1.5 leading-relaxed text-foreground/85">
                     {project.tech.join(" · ")}
                   </p>
                 </div>
@@ -105,7 +111,7 @@ async function ProjectDetail({ params }: PageParams) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-10 items-center gap-2 bg-accent px-4 font-mono text-[0.58rem] tracking-[0.14em] text-accent-foreground uppercase transition-colors hover:bg-foreground"
+                    className="group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
                   >
                     live site
                     <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -116,7 +122,7 @@ async function ProjectDetail({ params }: PageParams) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-2 border border-line-strong px-4 font-mono text-[0.58rem] tracking-[0.14em] uppercase transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
                   >
                     <CodeXml className="size-3.5" />
                     source
@@ -130,9 +136,11 @@ async function ProjectDetail({ params }: PageParams) {
 
       <div className="container-site py-10 md:py-14">
         <div
-          className="relative mb-12 flex aspect-[16/8] items-end overflow-hidden rounded-sm border border-line p-6 md:mb-16 md:p-10"
+          className="relative mb-12 flex aspect-[16/8] items-end overflow-hidden rounded-[24px] border border-line bg-surface p-6 md:mb-16 md:p-10"
           style={{
-            background: `radial-gradient(130% 130% at 18% 8%, hsl(${hue} 80% 60% / 0.75), hsl(${hue + 40} 55% 10%) 55%, #080808)`,
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
           }}
         >
           {project.thumbnailUrl ? (
@@ -144,11 +152,11 @@ async function ProjectDetail({ params }: PageParams) {
             />
           ) : null}
           <div className="relative z-10 flex w-full items-end justify-between gap-4">
-            <span className="font-display text-[clamp(3rem,9vw,8rem)] leading-none text-black/20">
-              {project.title.slice(0, 2).toUpperCase()}
+            <span className="font-serif-italic text-[clamp(4rem,11vw,9rem)] leading-none text-accent/80">
+              {project.title.slice(0, 2)}
             </span>
-            <div className="text-right font-mono text-[0.55rem] tracking-[0.14em] text-white/70 uppercase">
-              <p>ref: {project.slug}</p>
+            <div className="text-right font-mono text-[0.6rem] tracking-[0.12em] text-muted uppercase">
+              <p>{project.slug}</p>
               <p>{formatDate(project.createdAt)}</p>
             </div>
           </div>
@@ -157,7 +165,7 @@ async function ProjectDetail({ params }: PageParams) {
         <div className="grid gap-12 lg:grid-cols-[0.32fr_1fr]">
           <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
             <div>
-              <p className="terminal-line mb-3">{"// engineering spec"}</p>
+              <p className="eyebrow mb-4">Details</p>
               <dl className="space-y-3 font-mono text-[0.6rem] tracking-[0.04em]">
                 <div className="flex justify-between gap-3 border-b border-line pb-2">
                   <dt className="text-muted uppercase">status</dt>
@@ -175,7 +183,7 @@ async function ProjectDetail({ params }: PageParams) {
             </div>
 
             <div>
-              <p className="terminal-line mb-3">{"// technologies"}</p>
+              <p className="eyebrow mb-4">Technologies</p>
               <ul className="flex flex-wrap gap-1.5">
                 {project.tech.map((tech) => (
                   <li
@@ -188,8 +196,8 @@ async function ProjectDetail({ params }: PageParams) {
               </ul>
             </div>
 
-            <div className="rounded-sm border border-line bg-surface/40 p-4">
-              <p className="font-mono text-[0.55rem] leading-relaxed tracking-[0.04em] text-muted">
+            <div className="rounded-[18px] border border-line bg-surface/50 p-4">
+              <p className="text-sm leading-relaxed text-muted">
                 Need something similar?{" "}
                 <a
                   href="/#contact"
@@ -212,17 +220,17 @@ async function ProjectDetail({ params }: PageParams) {
         {next ? (
           <Link
             href={`/projects/${next.slug}`}
-            className="group mt-16 flex items-center justify-between gap-6 border-t border-line pt-6"
+            className="group mt-16 flex items-center justify-between gap-6 rounded-[22px] border border-line p-6 transition-colors hover:border-line-strong md:p-8"
           >
             <div>
               <p className="font-mono text-[0.55rem] tracking-[0.14em] text-muted uppercase">
                 next case
               </p>
-              <p className="mt-2 font-display text-2xl tracking-tight uppercase transition-colors group-hover:text-accent md:text-4xl">
+              <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] transition-colors group-hover:text-accent md:text-4xl">
                 {next.title}
               </p>
             </div>
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line transition-all group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
               <ArrowUpRight className="size-5" />
             </span>
           </Link>

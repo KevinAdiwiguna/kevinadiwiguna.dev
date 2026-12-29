@@ -14,11 +14,11 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { href: "/dashboard", label: "overview", icon: LayoutDashboard, exact: true },
-  { href: "/dashboard/projects", label: "projects", icon: FolderKanban },
-  { href: "/dashboard/blogs", label: "blogs", icon: FileText },
-  { href: "/dashboard/experience", label: "experience", icon: History },
-  { href: "/dashboard/messages", label: "inbox", icon: Inbox },
+  { href: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
+  { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
+  { href: "/dashboard/blogs", label: "Articles", icon: FileText },
+  { href: "/dashboard/experience", label: "Experience", icon: History },
+  { href: "/dashboard/messages", label: "Inbox", icon: Inbox },
 ];
 
 export function DashboardNav() {
@@ -40,13 +40,13 @@ export function DashboardNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              "group flex shrink-0 items-center gap-3 rounded-sm px-3 py-2.5 font-mono text-[0.62rem] tracking-[0.1em] uppercase transition-colors",
+              "group flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
               active
                 ? "bg-accent text-accent-foreground"
                 : "text-muted hover:bg-surface hover:text-foreground",
             )}
           >
-            <Icon className="size-3.5" />
+            <Icon className="size-4" />
             {item.label}
             {active ? (
               <span className="ml-auto hidden size-1 bg-accent-foreground/50 lg:block" />
@@ -57,11 +57,11 @@ export function DashboardNav() {
       <div className="my-2 hidden h-px bg-line lg:block" />
       <Link
         href="/"
-        className="hidden items-center gap-3 rounded-sm px-3 py-2.5 font-mono text-[0.62rem] tracking-[0.1em] text-muted uppercase transition-colors hover:bg-surface hover:text-foreground lg:flex"
+        className="hidden items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground lg:flex"
       >
-        <Settings2 className="size-3.5" />
-        view site
-        <ArrowUpRight className="ml-auto size-3" />
+        <Settings2 className="size-4" />
+        View site
+        <ArrowUpRight className="ml-auto size-3.5" />
       </Link>
     </nav>
   );

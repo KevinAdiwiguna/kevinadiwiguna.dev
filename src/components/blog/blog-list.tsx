@@ -35,29 +35,26 @@ export function BlogList({ blogs }: { blogs: BlogView[] }) {
   );
 
   return (
-    <div
-      ref={ref}
-      className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2"
-    >
+    <div ref={ref} className="grid gap-4 md:grid-cols-2">
       {blogs.map((blog, index) => (
         <Link
           key={blog.id}
           href={`/blogs/${blog.slug}`}
           data-cursor
           data-cursor-label="read"
-          className="blog-card group flex flex-col justify-between bg-surface/60 p-5 transition-colors hover:bg-surface md:p-7"
+          className="blog-card group flex flex-col justify-between rounded-[22px] border border-line bg-surface/50 p-6 transition-colors hover:border-line-strong hover:bg-surface md:p-7"
         >
           <div>
             <div className="flex items-center justify-between gap-4 font-mono text-[0.55rem] tracking-[0.12em] text-muted uppercase">
               <span className="text-accent">
-                {String(index + 1).padStart(2, "0")} / article
+                {String(index + 1).padStart(2, "0")} / Article
               </span>
               <span>
                 {blog.publishedAt ? formatDate(blog.publishedAt) : "draft"}
               </span>
             </div>
 
-            <h3 className="mt-5 text-lg leading-snug font-medium tracking-tight text-balance transition-colors group-hover:text-accent md:text-xl">
+            <h3 className="mt-5 text-lg leading-snug font-medium tracking-[-0.02em] text-balance transition-colors group-hover:text-accent md:text-xl">
               {blog.title}
             </h3>
             <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">

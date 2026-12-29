@@ -37,9 +37,9 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       <div className="space-y-2">
         <label
           htmlFor="email"
-          className="font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase"
+          className="text-xs font-medium text-foreground/75"
         >
-          email
+          Email
         </label>
         <input
           id="email"
@@ -49,16 +49,16 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
           autoComplete="email"
           required
           placeholder="admin@kevinadiwiguna.dev"
-          className="h-11 w-full rounded-sm border border-line bg-background/60 px-3 font-mono text-sm outline-none transition-colors placeholder:text-muted/40 focus:border-accent"
+          className="h-11 w-full rounded-xl border border-line bg-background/60 px-3.5 text-sm outline-none transition-colors placeholder:text-muted/40 focus:border-accent"
         />
       </div>
 
       <div className="space-y-2">
         <label
           htmlFor="password"
-          className="font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase"
+          className="text-xs font-medium text-foreground/75"
         >
-          password
+          Password
         </label>
         <input
           id="password"
@@ -68,12 +68,12 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
           autoComplete="current-password"
           required
           placeholder="••••••••••••"
-          className="h-11 w-full rounded-sm border border-line bg-background/60 px-3 font-mono text-sm outline-none transition-colors placeholder:text-muted/40 focus:border-accent"
+          className="h-11 w-full rounded-xl border border-line bg-background/60 px-3.5 text-sm outline-none transition-colors placeholder:text-muted/40 focus:border-accent"
         />
       </div>
 
       {error ? (
-        <p className="rounded-sm border border-danger/30 bg-danger/10 px-3 py-2 font-mono text-[0.62rem] text-danger">
+        <p className="rounded-xl border border-danger/30 bg-danger/10 px-3.5 py-2.5 text-sm text-danger">
           {error}
         </p>
       ) : null}
@@ -81,14 +81,14 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="group inline-flex h-11 w-full items-center justify-center gap-2 bg-accent px-5 font-mono text-[0.62rem] tracking-[0.16em] text-accent-foreground uppercase transition-colors hover:bg-foreground disabled:cursor-wait disabled:opacity-60"
+        className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? (
           <Loader2 className="size-3.5 animate-spin" />
         ) : (
-          <LockKeyhole className="size-3.5" />
+          <LockKeyhole className="size-4" />
         )}
-        {pending ? "authenticating…" : "authenticate"}
+        {pending ? "Signing in…" : "Sign in"}
         <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
       </button>
     </form>

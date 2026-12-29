@@ -123,7 +123,7 @@ export function ContributionGraph({ data }: { data: ContributionDay[] }) {
 
   return (
     <div ref={ref} className="space-y-6">
-      <div className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         <Stat
           icon={<Activity className="size-3.5" />}
           label="contributions"
@@ -155,12 +155,9 @@ export function ContributionGraph({ data }: { data: ContributionDay[] }) {
         />
       </div>
 
-      <div className="rounded-sm border border-line bg-surface/40 p-4 md:p-5">
+      <div className="rounded-[22px] border border-line bg-surface/50 p-4 md:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
-          <span>
-            <span className="text-accent">$</span> git log --activity
-            --since=1.year
-          </span>
+          <span className="text-foreground/70">Last 12 months</span>
           <span className="text-foreground/80" aria-live="polite">
             {selected.date
               ? `${formatDate(selected.date)} — ${selected.count} commit${selected.count === 1 ? "" : "s"}`
@@ -242,8 +239,8 @@ function Stat({
   hint: string;
 }) {
   return (
-    <div className="contrib-stat flex items-center gap-4 bg-surface/70 p-4">
-      <span className="flex size-9 items-center justify-center border border-line text-accent">
+    <div className="contrib-stat flex items-center gap-4 rounded-[20px] border border-line bg-surface/50 p-5">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-background text-accent">
         {icon}
       </span>
       <div>

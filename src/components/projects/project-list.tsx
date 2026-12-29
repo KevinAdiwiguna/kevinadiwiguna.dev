@@ -92,9 +92,7 @@ export function ProjectList({ projects }: { projects: ProjectView[] }) {
   return (
     <div ref={ref} className="space-y-8">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 font-mono text-[0.55rem] tracking-[0.14em] text-muted uppercase">
-          filter:
-        </span>
+        <span className="mr-2 text-sm text-muted">Filter</span>
         <FilterButton
           active={filter === "all"}
           onClick={() => changeFilter("all")}
@@ -118,8 +116,8 @@ export function ProjectList({ projects }: { projects: ProjectView[] }) {
           <ProjectRow key={project.id} project={project} index={index} />
         ))}
         {visible.length === 0 ? (
-          <p className="py-14 text-center font-mono text-xs text-muted">
-            zsh: no matches found for “{filter}”
+          <p className="py-14 text-center text-sm text-muted">
+            No projects match “{filter}”.
           </p>
         ) : null}
       </div>
@@ -236,9 +234,9 @@ function ProjectRow({
       onPointerMove={onPointerMove}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      className="project-row group relative grid grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-line py-6 transition-colors hover:bg-surface/50 md:grid-cols-[3.5rem_1fr_1fr_auto] md:items-center md:gap-6 md:py-7"
+      className="project-row group relative grid grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-line px-2 py-6 transition-colors hover:bg-surface/60 md:grid-cols-[3.5rem_1fr_1fr_auto] md:items-center md:gap-6 md:py-8"
     >
-      <span className="font-mono text-[0.6rem] text-muted transition-colors group-hover:text-accent">
+      <span className="font-mono text-[0.68rem] tracking-[0.1em] text-muted transition-colors group-hover:text-accent">
         {String(index + 1).padStart(2, "0")}
       </span>
 
@@ -246,7 +244,7 @@ function ProjectRow({
         <div className="flex items-center gap-2">
           <h3
             ref={titleRef}
-            className="truncate font-display text-2xl tracking-tight uppercase transition-colors group-hover:text-accent md:text-3xl"
+            className="truncate font-display text-2xl font-semibold tracking-[-0.03em] transition-colors group-hover:text-accent md:text-[1.75rem]"
           >
             {project.title}
           </h3>

@@ -15,16 +15,15 @@ export default function ExperiencePage() {
     <>
       <PageHero
         index="06"
-        label="experience"
+        label="Experience"
         title={
           <>
-            The full
-            <br />
-            history.
+            The full{" "}
+            <span className="font-serif-italic text-accent">history.</span>
           </>
         }
-        description="A scrollytelling timeline of roles and communities. Pin the index on the left while the chronology moves — or jump directly to an entry."
-        meta={["2021 — now", "6 entries", "mataram / remote"]}
+        description="A scrollytelling timeline of roles and communities. The index stays in view while the chronology moves — or jump directly to an entry."
+        meta={["2021 — now", "6 entries", "Mataram / Remote"]}
       />
       <section className="container-site py-14 md:py-20">
         <Suspense

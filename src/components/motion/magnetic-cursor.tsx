@@ -182,9 +182,9 @@ function PreviewCard({ preview }: { preview: Preview }) {
             {preview.title.slice(0, 2).toUpperCase()}
           </span>
         )}
-        <div className="relative z-10 flex w-full items-center justify-between font-mono text-[0.6rem] tracking-[0.16em] text-white/80 uppercase">
-          <span>ls ./projects</span>
-          <span>open_case →</span>
+        <div className="relative z-10 flex w-full items-center justify-between font-mono text-[0.6rem] tracking-[0.14em] text-white/80 uppercase">
+          <span>Case study</span>
+          <span>View project →</span>
         </div>
       </div>
       <div className="space-y-1 border-t border-line p-4">

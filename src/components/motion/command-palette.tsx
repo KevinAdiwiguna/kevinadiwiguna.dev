@@ -7,7 +7,6 @@ import {
   CornerDownLeft,
   Mail,
   Search,
-  Terminal,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
@@ -82,14 +81,14 @@ export function CommandPaletteTrigger({ className }: { className?: string }) {
       onClick={() => setOpen(!open)}
       data-cursor
       className={cn(
-        "group flex h-9 items-center gap-2 rounded-sm border border-line px-3 font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent",
+        "group flex h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-foreground",
         className,
       )}
       aria-label="Open command palette"
     >
-      <Terminal className="size-3.5" />
-      <span className="hidden sm:inline">cmd</span>
-      <kbd className="rounded-[2px] border border-line px-1.5 py-0.5 text-[0.58rem] text-foreground/70 group-hover:border-accent/40">
+      <Search className="size-3.5" />
+      <span className="hidden sm:inline">Search</span>
+      <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[0.58rem] text-muted group-hover:border-line-strong">
         ⌘K
       </kbd>
     </button>
@@ -264,7 +263,7 @@ function CommandPalette() {
         >
           {filtered.length === 0 ? (
             <p className="px-3 py-8 text-center font-mono text-xs text-muted">
-              zsh: no matches found: “{query}”
+              No results for “{query}”
             </p>
           ) : (
             filtered.map((item, index) => (

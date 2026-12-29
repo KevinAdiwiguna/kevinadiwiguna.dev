@@ -4,17 +4,18 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #060606;
-  --foreground: #f2f2ec;
-  --surface: #0c0c0b;
-  --surface-2: #131312;
-  --muted: #8b8b82;
-  --line: rgba(242, 242, 236, 0.12);
-  --line-strong: rgba(242, 242, 236, 0.26);
-  --accent: #c8f751;
-  --accent-foreground: #0a0a06;
-  --danger: #ff6b5e;
-  --radius: 0.25rem;
+  color-scheme: dark;
+  --background: #0d0e11;
+  --foreground: #f2f1ec;
+  --surface: #15171c;
+  --surface-2: #1b1e25;
+  --muted: #9fa2ab;
+  --line: rgba(242, 241, 236, 0.1);
+  --line-strong: rgba(242, 241, 236, 0.22);
+  --accent: #7b96ff;
+  --accent-foreground: #0a0c12;
+  --danger: #f07167;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -28,12 +29,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-danger: var(--danger);
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --radius-sm: var(--radius);
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-marquee-fast: marquee 22s linear infinite;
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
   --animate-caret: caret 1.05s steps(2, start) infinite;
 }
@@ -172,10 +172,43 @@ body {
 
 @utility display-xl {
   font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow-index {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex: none;
 }
 
 /* ------------------------------------------------------------------ */

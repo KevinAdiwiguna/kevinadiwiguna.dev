@@ -1,14 +1,27 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { LocalClock } from "@/components/layout/local-clock";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
-import { AsciiPortrait } from "@/components/visuals/ascii-portrait";
 import { siteConfig } from "@/lib/content";
 
-const nameLines = ["Ida Bagus", "Kevin", "Adiwiguna"];
+const headline = [
+  "Building",
+  "high-performance,",
+  "futuristic",
+  "web",
+  "applications.",
+];
+
+const profiles = [
+  { label: "GitHub", href: "https://github.com/kevinadiwiguna" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/kevinadiwiguna" },
+  { label: "KitaCode", href: "https://kitacode.dev" },
+  { label: "Email", href: `mailto:${siteConfig.email}` },
+];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -19,34 +32,48 @@ export function Hero() {
 
       const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
       intro
-        .from(".hero-meta", { opacity: 0, y: 14, duration: 0.8, stagger: 0.06 })
+        .from(".hero-meta", {
+          opacity: 0,
+          y: 14,
+          duration: 0.75,
+          stagger: 0.06,
+        })
         .from(
-          ".hero-line-inner",
-          {
-            yPercent: 118,
-            skewY: 4,
-            rotate: 1.5,
-            duration: 1.25,
-            stagger: 0.09,
-          },
-          "-=0.5",
+          ".hero-word",
+          { yPercent: 118, skewY: 4, duration: 1.15, stagger: 0.07 },
+          "-=0.45",
+        )
+        .from(".hero-lede", { opacity: 0, y: 18, duration: 0.7 }, "-=0.72")
+        .from(
+          ".hero-cta > *",
+          { opacity: 0, y: 16, duration: 0.65, stagger: 0.08 },
+          "-=0.55",
         )
         .from(
-          ".hero-bottom > *",
-          { opacity: 0, y: 22, duration: 0.75, stagger: 0.09 },
-          "-=0.78",
+          ".hero-card",
+          { opacity: 0, y: 30, scale: 0.97, duration: 1.05 },
+          "-=1.0",
         )
         .from(
-          ".hero-outline",
-          { opacity: 0, scale: 1.04, duration: 1.4 },
-          0.15,
+          ".hero-profile",
+          { opacity: 0, y: 10, duration: 0.5, stagger: 0.06 },
+          "-=0.6",
         );
 
-      // Scroll-scrubbed depth: headline lifts and scales down while the
-      // outline drifts in the opposite direction.
-      gsap.to(".hero-display", {
-        yPercent: -11,
-        scale: 0.965,
+      // Scroll-scrubbed depth.
+      gsap.to(".hero-title", {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".hero-card", {
+        y: -46,
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
@@ -57,7 +84,7 @@ export function Hero() {
       });
 
       gsap.to(".hero-outline", {
-        xPercent: -18,
+        xPercent: -16,
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
@@ -72,40 +99,25 @@ export function Hero() {
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
-          start: "30% top",
+          start: "45% top",
           end: "bottom top",
           scrub: true,
         },
       });
 
-      gsap.to(".hero-bottom", {
-        y: -26,
-        opacity: 0.35,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "55% top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      // Subtle pointer parallax on fine pointers only.
+      // Subtle pointer parallax on the portrait card.
       const media = gsap.matchMedia();
       media.add("(pointer: fine)", () => {
         const section = ref.current;
-        if (!section) return;
+        const card = section?.querySelector<HTMLElement>(".hero-card");
+        if (!section || !card) return;
 
-        const display = section.querySelector<HTMLElement>(".hero-display");
-        const outline = section.querySelector<HTMLElement>(".hero-outline");
-        if (!display || !outline) return;
-
-        const displayX = gsap.quickTo(display, "x", {
+        const rotateY = gsap.quickTo(card, "rotationY", {
           duration: 0.9,
           ease: "power3.out",
         });
-        const outlineY = gsap.quickTo(outline, "y", {
-          duration: 1.1,
+        const rotateX = gsap.quickTo(card, "rotationX", {
+          duration: 0.9,
           ease: "power3.out",
         });
 
@@ -113,18 +125,16 @@ export function Hero() {
           const rect = section.getBoundingClientRect();
           const nx = (event.clientX - rect.left) / rect.width - 0.5;
           const ny = (event.clientY - rect.top) / rect.height - 0.5;
-          displayX(nx * -18);
-          outlineY(ny * 26);
+          rotateY(nx * 8);
+          rotateX(ny * -6);
         };
-
         const onLeave = () => {
-          displayX(0);
-          outlineY(0);
+          rotateY(0);
+          rotateX(0);
         };
 
         section.addEventListener("pointermove", onMove, { passive: true });
         section.addEventListener("pointerleave", onLeave);
-
         return () => {
           section.removeEventListener("pointermove", onMove);
           section.removeEventListener("pointerleave", onLeave);
@@ -140,128 +150,151 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden pt-6 pb-8 md:pt-10"
+      className="relative isolate overflow-hidden border-b border-line"
     >
-      <AsciiPortrait />
-
       <div
         aria-hidden
-        className="hero-outline pointer-events-none absolute top-[38%] left-0 z-0 -translate-y-1/2 whitespace-nowrap font-display text-[26vw] leading-none text-transparent uppercase opacity-[0.05] [-webkit-text-stroke:1px_var(--foreground)]"
+        className="hero-outline pointer-events-none absolute top-[46%] left-0 z-0 -translate-y-1/2 font-display text-[21vw] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap text-transparent opacity-[0.045] select-none [-webkit-text-stroke:1px_var(--foreground)]"
       >
-        fullstack engineer
+        full-stack engineer
       </div>
 
-      <div className="container-site relative z-10 flex items-center justify-between gap-6">
-        <div className="hero-meta flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.16em] text-muted uppercase">
-          <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
-          whoami
-          <span className="text-line-strong">/</span>
-          <span className="text-foreground/80">v2.0.0_prod</span>
-        </div>
-        <div className="hero-meta hidden items-center gap-2 font-mono text-[0.58rem] tracking-[0.16em] text-muted uppercase sm:flex">
-          <LocalClock />
-          <span className="text-line-strong">/</span>
-          <span>idx 01—08</span>
-        </div>
-      </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[65%] bg-gradient-to-t from-background via-background/80 to-transparent"
-      />
-
-      <div className="container-site relative z-10 mt-10 md:mt-0">
-        <h1 className="sr-only">
-          Ida Bagus Kevin Adiwiguna — Full-Stack Software Engineer &amp; Web
-          Developer
-        </h1>
-        <div
-          aria-hidden
-          className="hero-display select-none font-display text-[clamp(3.7rem,12.3vw,13.5rem)] leading-[0.78] tracking-[-0.02em] uppercase"
-        >
-          {nameLines.map((line, index) => (
-            <div
-              key={line}
-              className={`hero-line hero-line-${index + 1} overflow-hidden ${
-                index === 1 ? "pl-[7vw] md:pl-[12vw]" : ""
-              }`}
-            >
-              <div className="hero-line-inner flex items-baseline gap-[2vw]">
-                <span
-                  className={
-                    index === 1
-                      ? "text-transparent [-webkit-text-stroke:1.5px_var(--accent)]"
-                      : ""
-                  }
-                >
-                  {line}
-                </span>
-                {index === 2 ? (
-                  <span className="hidden font-mono text-[0.9vw] tracking-[0.18em] text-accent md:inline">
-                    /dev
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="hero-bottom container-site relative z-10 mt-10 grid gap-8 border-t border-line pt-6 md:mt-0 md:grid-cols-[1.2fr_1fr_auto] md:items-end">
-        <div className="space-y-3">
-          <p className="font-mono text-[0.62rem] tracking-[0.18em] text-accent uppercase">
-            {siteConfig.role}
-          </p>
-          <p className="hero-fade max-w-md text-sm leading-relaxed text-muted">
-            {siteConfig.bio}
-          </p>
-        </div>
-
-        <div className="space-y-2.5 font-mono text-[0.6rem] tracking-[0.1em] uppercase">
-          <p className="flex items-start gap-2 text-muted">
-            <span className="mt-1 size-1.5 shrink-0 animate-pulse-dot rounded-full bg-accent" />
-            <span className="text-foreground/90">
-              available for remote work
-              <span className="block pt-1 text-[0.56rem] leading-relaxed tracking-[0.08em] text-muted normal-case">
-                Open to freelance contracts &amp; open-source / community
-                contributions
-              </span>
+      <div className="container-site relative z-10 pt-10 pb-12 md:pt-14 md:pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="hero-meta eyebrow">
+            <span className="eyebrow-dot" />
+            <span>{siteConfig.name}</span>
+            <span aria-hidden className="hidden text-line-strong sm:inline">
+              /
+            </span>
+            <span className="hidden normal-case tracking-[0.08em] text-foreground/70 sm:inline">
+              {siteConfig.role}
             </span>
           </p>
-          <p className="flex items-center gap-2 text-muted">
-            <MapPin className="size-3" />
-            {siteConfig.location}
+          <p className="hero-meta inline-flex flex-wrap items-center gap-2 text-xs text-muted">
+            <LocalClock />
+            <span aria-hidden className="text-line-strong">
+              /
+            </span>
+            <span>{siteConfig.location}</span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 md:justify-end">
-          <Link
-            href="/projects"
-            data-cursor
-            data-cursor-label="open"
-            className="group inline-flex h-11 items-center gap-2 bg-accent px-5 font-mono text-[0.62rem] tracking-[0.14em] text-accent-foreground uppercase transition-colors hover:bg-foreground"
-          >
-            view projects
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-          <a
-            href="#contact"
-            data-cursor
-            data-cursor-label="talk"
-            className="group inline-flex h-11 items-center gap-2 border border-line-strong px-5 font-mono text-[0.62rem] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-accent hover:text-accent"
-          >
-            contact
-            <ArrowDownRight className="size-3.5 transition-transform group-hover:translate-y-0.5" />
-          </a>
+        <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div>
+            <p className="hero-meta eyebrow mb-6">
+              <span className="eyebrow-dot" />
+              Full-stack software engineer
+            </p>
+
+            <h1 className="hero-title display text-[clamp(2.2rem,6.2vw,5rem)]">
+              {headline.map((word) => (
+                <span
+                  key={word}
+                  className="mr-[0.24em] inline-block overflow-hidden pb-[0.08em] align-bottom"
+                >
+                  <span
+                    className={`hero-word inline-block ${
+                      word === "futuristic"
+                        ? "font-serif-italic text-accent"
+                        : ""
+                    }`}
+                  >
+                    {word}
+                  </span>
+                </span>
+              ))}
+            </h1>
+
+            <p className="hero-lede mt-6 max-w-xl text-base leading-relaxed text-foreground/70 md:text-[17px]">
+              I&apos;m {siteConfig.name} — {siteConfig.bio}
+            </p>
+
+            <div className="hero-cta mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/projects"
+                data-cursor
+                data-cursor-label="open"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                View projects
+                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+              <a
+                href="#contact"
+                data-cursor
+                data-cursor-label="talk"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                Get in touch
+                <ArrowDownRight className="size-4" />
+              </a>
+            </div>
+
+            <div className="hero-fade mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+              <span className="inline-flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-accent" />
+                Available for remote work
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="size-4 text-accent" />
+                {siteConfig.location}
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-card relative mx-auto w-full max-w-sm [transform-style:preserve-3d] lg:mx-0 lg:max-w-none">
+            <div className="relative overflow-hidden rounded-[28px] border border-line bg-surface p-3">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-surface-2">
+                <Image
+                  src="/portrait.jpg"
+                  alt={`Portrait of ${siteConfig.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 38vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" />
+                <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 font-mono text-[0.58rem] tracking-[0.14em] text-foreground/70 uppercase">
+                  <span>Portraits / 2026</span>
+                  <span>UTC+8</span>
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="text-base font-medium tracking-tight text-foreground">
+                    {siteConfig.name}
+                  </p>
+                  <p className="mt-1 text-xs text-foreground/65">
+                    Full-stack developer · Mataram, ID
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-4 bottom-28 z-0 hidden rotate-90 items-center gap-3 font-mono text-[0.55rem] tracking-[0.2em] text-muted uppercase xl:flex"
-      >
-        <span>scroll to decode</span>
-        <span className="h-10 w-px bg-line-strong" />
+      <div className="relative z-10 border-t border-line">
+        <div className="container-site grid grid-cols-2 lg:grid-cols-4">
+          {profiles.map((profile) => (
+            <a
+              key={profile.label}
+              href={profile.href}
+              target={profile.href.startsWith("http") ? "_blank" : undefined}
+              rel={profile.href.startsWith("http") ? "noreferrer" : undefined}
+              className="hero-profile group flex items-center justify-between gap-3 border-line py-4 pr-4 text-sm text-foreground/75 transition-colors even:border-l even:pl-4 hover:text-foreground lg:border-l lg:border-l-line lg:px-5 lg:first:border-l-0 lg:first:pl-0 [&:nth-child(n+3)]:border-t [&:nth-child(n+3)]:border-line lg:[&:nth-child(n+3)]:border-t-0"
+            >
+              <span className="flex items-center gap-3">
+                {profile.label === "Email" ? (
+                  <Mail className="size-4 text-accent" />
+                ) : (
+                  <span className="size-1.5 rounded-full bg-accent/70" />
+                )}
+                {profile.label}
+              </span>
+              <ArrowUpRight className="size-3.5 text-muted transition-colors group-hover:text-accent" />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

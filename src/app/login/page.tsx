@@ -23,26 +23,28 @@ export default function LoginPage({
       <div className="relative w-full max-w-md">
         <Link
           href="/"
-          className="mb-8 flex items-center gap-3 font-mono text-[0.6rem] tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
+          className="mb-8 flex items-center gap-3 text-sm text-muted transition-colors hover:text-foreground"
         >
-          <span className="flex size-7 items-center justify-center border border-accent/50 text-accent">
+          <span className="grid size-8 place-items-center rounded-full bg-foreground text-[11px] font-medium text-background">
             KA
           </span>
-          kevin@dev:~$ /login
+          <span className="font-medium text-foreground">Kevin Adiwiguna</span>
+          <span className="text-line-strong">/</span>
+          Admin
         </Link>
 
-        <div className="rounded-sm border border-line-strong bg-surface/80 p-6 backdrop-blur-xl md:p-8">
-          <div className="mb-7 flex items-center justify-between font-mono text-[0.55rem] tracking-[0.14em] text-muted uppercase">
-            <span>auth.required</span>
-            <span className="flex items-center gap-2 text-accent">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
-              secure
+        <div className="rounded-[28px] border border-line bg-surface/70 p-7 backdrop-blur-xl md:p-9">
+          <div className="mb-4 flex items-center justify-between">
+            <p className="eyebrow">
+              <span className="eyebrow-dot" />
+              Admin studio
+            </p>
+            <span className="font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
+              Sign in
             </span>
           </div>
-          <h1 className="font-display text-4xl tracking-tight uppercase md:text-5xl">
-            Admin
-            <br />
-            access.
+          <h1 className="display-xl text-4xl md:text-[2.75rem]">
+            Welcome <span className="font-serif-italic text-accent">back.</span>
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             Sign in to manage projects, articles, experience, and inbox
@@ -53,8 +55,8 @@ export default function LoginPage({
           </Suspense>
         </div>
 
-        <p className="mt-6 text-center font-mono text-[0.55rem] tracking-[0.08em] text-muted/60">
-          protected by better-auth · session cookie + database validation
+        <p className="mt-6 text-center text-xs text-muted/70">
+          Protected with Better Auth session cookies.
         </p>
       </div>
     </main>

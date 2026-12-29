@@ -22,13 +22,12 @@ export default function HomePage() {
 
       <Section
         id="graph"
-        index="02"
-        command="git log --activity"
+        index="01"
+        command="Activity"
         title={
           <>
-            Contribution
-            <br />
-            graph.
+            Contribution{" "}
+            <span className="font-serif-italic text-accent">graph.</span>
           </>
         }
         description="A year of commits, reviews, and late-night refactors. Each square is a day shipped — hover to inspect the log."
@@ -40,13 +39,12 @@ export default function HomePage() {
 
       <Section
         id="tech"
-        index="03"
-        command="cat ~/.skills"
+        index="02"
+        command="Expertise"
         title={
           <>
-            Tools of
-            <br />
-            the trade.
+            Tools of the{" "}
+            <span className="font-serif-italic text-accent">trade.</span>
           </>
         }
         description="The stack I reach for when shipping production software — from typed frontends to containerised backends."
@@ -56,17 +54,16 @@ export default function HomePage() {
 
       <Section
         id="projects"
-        index="04"
-        command="ls ./projects"
+        index="03"
+        command="Selected work"
         title={
           <>
-            Selected
-            <br />
-            work.
+            Selected{" "}
+            <span className="font-serif-italic text-accent">work.</span>
           </>
         }
         description="Real products for real institutions. Filter by technology, hover a row for a preview, open a case study for the engineering details."
-        action={{ href: "/projects", label: "all projects" }}
+        action={{ href: "/projects", label: "All projects" }}
       >
         <Suspense fallback={<PanelSkeleton rows={4} />}>
           <ProjectsSection />
@@ -75,17 +72,16 @@ export default function HomePage() {
 
       <Section
         id="blogs"
-        index="05"
-        command="cat ./writing"
+        index="04"
+        command="Writing"
         title={
           <>
-            Technical
-            <br />
-            writing.
+            Technical{" "}
+            <span className="font-serif-italic text-accent">writing.</span>
           </>
         }
         description="Notes on building systems, motion engineering, computer vision, and the occasional hard-won lesson."
-        action={{ href: "/blogs", label: "all writing" }}
+        action={{ href: "/blogs", label: "All writing" }}
       >
         <Suspense fallback={<PanelSkeleton rows={3} />}>
           <BlogsSection />
@@ -94,17 +90,15 @@ export default function HomePage() {
 
       <Section
         id="experience"
-        index="06"
-        command="cat ./history"
+        index="05"
+        command="Experience"
         title={
           <>
-            The
-            <br />
-            timeline.
+            The <span className="font-serif-italic text-accent">timeline.</span>
           </>
         }
         description="Roles, companies, and community work that shaped how I build software."
-        action={{ href: "/experience", label: "full history" }}
+        action={{ href: "/experience", label: "Full history" }}
       >
         <Suspense fallback={<PanelSkeleton rows={4} />}>
           <ExperienceSection />
@@ -113,15 +107,15 @@ export default function HomePage() {
 
       <Section
         id="contact"
-        index="07"
-        command="ssh adiwigunakevin@gmail.com"
+        index="06"
+        command="Contact"
         title={
           <>
-            Open a<br />
-            channel.
+            Open a{" "}
+            <span className="font-serif-italic text-accent">channel.</span>
           </>
         }
-        description="Have a product to ship, a system to untangle, or a team to level up? Send a packet."
+        description="Have a product to ship, a system to untangle, or a team to level up? Send a message."
       >
         <ContactTerminal />
       </Section>
@@ -161,10 +155,12 @@ function Section({
               href={action.href}
               data-cursor
               data-cursor-label="open"
-              className="group inline-flex shrink-0 items-center gap-2 self-start border-b border-line-strong pb-2 font-mono text-[0.62rem] tracking-[0.14em] uppercase transition-colors hover:border-accent hover:text-accent lg:self-auto"
+              className="group inline-flex shrink-0 items-center gap-2 self-start text-sm font-medium text-foreground transition-colors hover:text-accent lg:self-auto"
             >
               {action.label}
-              <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span className="grid size-7 place-items-center rounded-full border border-line transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+                <ArrowUpRight className="size-3.5" />
+              </span>
             </Link>
           ) : null}
         </div>
@@ -201,7 +197,7 @@ function PanelSkeleton({ rows = 3 }: { rows?: number }) {
       {Array.from({ length: rows }, (_, index) => `row-${index}`).map((key) => (
         <div
           key={key}
-          className="h-20 animate-pulse rounded-sm border border-line bg-surface/40"
+          className="h-20 animate-pulse rounded-xl border border-line bg-surface/40"
         />
       ))}
     </div>

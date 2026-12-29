@@ -40,7 +40,7 @@ export function SectionHeading({
         )
         .fromTo(
           ".sh-title",
-          { yPercent: 22, opacity: 0, clipPath: "inset(0 0 100% 0)" },
+          { yPercent: 20, opacity: 0, clipPath: "inset(0 0 100% 0)" },
           {
             yPercent: 0,
             opacity: 1,
@@ -63,22 +63,18 @@ export function SectionHeading({
         className,
       )}
     >
-      <div className="sh-eyebrow flex items-center gap-3">
-        <span className="font-mono text-[0.62rem] tracking-[0.16em] text-accent">
-          {index}.
-        </span>
-        <span className="sh-line h-px w-8 bg-line-strong" aria-hidden />
-        <span className="font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">
-          {command}
-        </span>
+      <div className="sh-eyebrow eyebrow">
+        <span className="eyebrow-index">{index}</span>
+        <span aria-hidden className="sh-line h-px w-8 bg-line-strong" />
+        <span>{command}</span>
       </div>
-      <h2 className="sh-title display-xl text-[clamp(2.8rem,6.5vw,6rem)] text-balance">
+      <h2 className="sh-title display-xl text-[clamp(2.4rem,5.4vw,4.8rem)]">
         {title}
       </h2>
       {description ? (
         <p
           className={cn(
-            "sh-desc max-w-2xl text-sm leading-relaxed text-muted md:text-base",
+            "sh-desc max-w-xl text-[15px] leading-relaxed text-muted md:text-base",
             align === "center" && "mx-auto",
           )}
         >
