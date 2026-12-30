@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { CertificateCard } from "@/components/blog/certificate-card";
 import { TiptapRenderer } from "@/components/blog/tiptap-renderer";
 import { ArticleReveal } from "@/components/motion/article-reveal";
+import { getCertificateBySlug } from "@/lib/certificates";
 import { formatDate } from "@/lib/content";
 import { getBlogBySlug } from "@/lib/data/blogs";
 
@@ -49,6 +51,7 @@ async function BlogDetail({ params }: PageParams) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
   if (!blog) notFound();
+  const certificate = getCertificateBySlug(slug);
 
   return (
     <article className="pb-20">
@@ -114,6 +117,7 @@ async function BlogDetail({ params }: PageParams) {
             <ArticleReveal>
               <TiptapRenderer content={blog.content} />
             </ArticleReveal>
+            {certificate ? <CertificateCard certificate={certificate} /> : null}
           </div>
 
           <aside className="hidden lg:block">
@@ -135,6 +139,21 @@ async function BlogDetail({ params }: PageParams) {
                       {blog.published ? "published" : "draft"}
                     </dd>
                   </div>
+                  {certificate ? (
+                    <div className="flex justify-between gap-2 border-b border-line pb-2">
+                      <dt className="text-muted">sertifikat</dt>
+                      <dd>
+                        <a
+                          href={certificate.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent hover:underline"
+                        >
+                          PDF ↗
+                        </a>
+                      </dd>
+                    </div>
+                  ) : null}
                 </dl>
               </div>
               <p className="font-mono text-[0.55rem] leading-relaxed text-muted">
