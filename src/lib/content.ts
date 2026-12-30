@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Ida Bagus Kevin Adiwiguna",
   shortName: "Kevin Adiwiguna",
-  url: "https://kevinadiwiguna.dev",
+  url: "https://www.kevinadiwiguna.dev",
   email: "adiwigunakevin@gmail.com",
   role: "Full-Stack Software Engineer & Web Developer",
   status:
