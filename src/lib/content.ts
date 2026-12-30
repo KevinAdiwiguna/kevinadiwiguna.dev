@@ -6,7 +6,7 @@ export const siteConfig = {
   role: "Full-Stack Software Engineer & Web Developer",
   status:
     "AVAILABLE FOR REMOTE WORK — Open to freelance contracts & open-source / community contributions",
-  bio: "Building high-performance, futuristic web applications with Next.js, TypeScript, and clean architecture. Focused on scalable solutions and immersive user experiences.",
+  bio: "Building high-performance, futuristic web applications with Next.js, TypeScript, and clean architecture. Focused on scalable systems, immersive user experiences, and cybersecurity.",
   location: "Mataram, West Nusa Tenggara, Indonesia",
   socials: [
     { label: "GitHub", href: "https://github.com/kevinadiwiguna" },

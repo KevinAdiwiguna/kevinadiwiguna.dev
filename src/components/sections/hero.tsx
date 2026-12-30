@@ -1,6 +1,12 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
@@ -157,6 +163,12 @@ export function Hero() {
             <p className="hero-meta eyebrow mb-6">
               <span className="eyebrow-dot" />
               Full-stack software engineer
+              <span aria-hidden className="text-line-strong">
+                /
+              </span>
+              <span className="text-foreground/75">
+                Cybersecurity enthusiast
+              </span>
             </p>
 
             <h1 className="hero-title display text-[clamp(2.2rem,6.2vw,5rem)]">
@@ -179,7 +191,13 @@ export function Hero() {
             </h1>
 
             <p className="hero-lede mt-6 max-w-xl text-base leading-relaxed text-foreground/70 md:text-[17px]">
-              I&apos;m {siteConfig.name} — {siteConfig.bio}
+              I&apos;m {siteConfig.name} — a full-stack engineer building
+              high-performance, futuristic web applications with Next.js,
+              TypeScript, and clean architecture. I care about scalable systems,
+              thoughtful interfaces, and{" "}
+              <span className="font-medium text-foreground">cybersecurity</span>{" "}
+              — from secure-by-default code to responsible vulnerability
+              disclosure.
             </p>
 
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-3">
@@ -203,7 +221,7 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="hero-fade mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+            <div className="hero-fade mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
               <span className="inline-flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-accent" />
                 Available for remote work
@@ -211,6 +229,10 @@ export function Hero() {
               <span className="inline-flex items-center gap-2">
                 <MapPin className="size-4 text-accent" />
                 {siteConfig.location}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/50 px-3 py-1 text-xs text-foreground/80">
+                <ShieldCheck className="size-3.5 text-accent" />
+                Cybersecurity &amp; bug bounty
               </span>
             </div>
           </div>
