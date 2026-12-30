@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TiptapRenderer } from "@/components/blog/tiptap-renderer";
 import { ArticleReveal } from "@/components/motion/article-reveal";
-import { formatDate } from "@/lib/content";
+import { JsonLd } from "@/components/seo/json-ld";
+import { formatDate, siteConfig } from "@/lib/content";
 import { getProjectBySlug, getProjects } from "@/lib/data/projects";
+import { projectJsonLd, socialMeta } from "@/lib/seo";
 
 type PageParams = { params: Promise<{ slug: string }> };
 
@@ -15,16 +17,28 @@ export async function generateMetadata({
 }: PageParams): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  if (!project) return { title: "Project not found" };
+  if (!project) {
+    return {
+      title: "Project not found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   return {
     title: project.title,
     description: project.summary,
-    openGraph: {
+    keywords: project.tech,
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    ...socialMeta({
       title: project.title,
       description: project.summary,
+      path: `/projects/${slug}`,
       type: "article",
-    },
+      image: project.thumbnailUrl,
+      publishedTime: project.createdAt.toISOString(),
+      modifiedTime: project.updatedAt.toISOString(),
+      tags: project.tech,
+    }),
   };
 }
 
@@ -50,6 +64,7 @@ async function ProjectDetail({ params }: PageParams) {
 
   return (
     <>
+      <JsonLd data={projectJsonLd(project, project.slug)} />
       <header className="border-b border-line pt-10 pb-12 md:pt-14 md:pb-16">
         <div className="container-site">
           <Link

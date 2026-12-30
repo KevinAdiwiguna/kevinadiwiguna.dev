@@ -1,13 +1,21 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/content";
-import { seedBlogs, seedProjects } from "@/lib/seed-data";
+import { getBlogs } from "@/lib/data/blogs";
+import { getProjects } from "@/lib/data/projects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Pull the live CMS records so the sitemap always matches published content.
+  const [projects, blogs] = await Promise.all([getProjects(), getBlogs()]);
+  const base = siteConfig.url.replace(/\/$/, "");
   const now = new Date();
 
   return [
-    { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    {
+      url: `${base}/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
     {
       url: `${base}/projects`,
       lastModified: now,
@@ -26,15 +34,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    ...seedProjects.map((project) => ({
+    ...projects.map((project) => ({
       url: `${base}/projects/${project.slug}`,
-      lastModified: now,
+      lastModified: project.updatedAt ?? project.createdAt,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...seedBlogs.map((blog) => ({
+    ...blogs.map((blog) => ({
       url: `${base}/blogs/${blog.slug}`,
-      lastModified: blog.publishedAt ?? now,
+      lastModified: blog.updatedAt ?? blog.publishedAt ?? blog.createdAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

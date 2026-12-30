@@ -6,6 +6,8 @@ import { MagneticCursor } from "@/components/motion/magnetic-cursor";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { RouteScrollReset } from "@/components/motion/route-scroll-reset";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteGraphJsonLd } from "@/lib/seo";
 
 export default function SiteLayout({
   children,
@@ -13,6 +15,7 @@ export default function SiteLayout({
   return (
     <MotionProvider>
       <CommandPaletteProvider>
+        <JsonLd data={siteGraphJsonLd()} />
         <div className="relative">
           <div
             aria-hidden

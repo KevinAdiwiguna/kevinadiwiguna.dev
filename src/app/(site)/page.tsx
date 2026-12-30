@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -10,10 +11,21 @@ import { ContributionGraph } from "@/components/sections/contribution-graph";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
 import { Hero } from "@/components/sections/hero";
 import { TechStack } from "@/components/sections/tech-stack";
-import { buildContributionGraph } from "@/lib/content";
+import { buildContributionGraph, siteConfig } from "@/lib/content";
 import { getBlogs } from "@/lib/data/blogs";
 import { getExperiences } from "@/lib/data/experiences";
 import { getProjects } from "@/lib/data/projects";
+import { socialMeta } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: { absolute: `${siteConfig.name} — ${siteConfig.role}` },
+  ...socialMeta({
+    title: `${siteConfig.name} — ${siteConfig.role}`,
+    description: siteConfig.bio,
+    path: "/",
+    type: "website",
+  }),
+};
 
 export default function HomePage() {
   return (

@@ -2,12 +2,21 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/layout/page-hero";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
+import { siteConfig } from "@/lib/content";
 import { getExperiences } from "@/lib/data/experiences";
+import { socialMeta } from "@/lib/seo";
+
+const description =
+  "Professional timeline of Kevin Adiwiguna — BPU Universitas Mataram, KitaCode, Nusantaradata, Unboxlabs, and community work.";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description:
-    "Professional timeline of Kevin Adiwiguna — BPU Universitas Mataram, KitaCode, Nusantaradata, Unboxlabs, and community work.",
+  description,
+  ...socialMeta({
+    title: `Experience — ${siteConfig.shortName}`,
+    description,
+    path: "/experience",
+  }),
 };
 
 export default function ExperiencePage() {

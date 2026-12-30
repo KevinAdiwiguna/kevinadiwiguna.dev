@@ -2,12 +2,22 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BlogList } from "@/components/blog/blog-list";
 import { PageHero } from "@/components/layout/page-hero";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/lib/content";
 import { getBlogs } from "@/lib/data/blogs";
+import { collectionPageJsonLd, socialMeta } from "@/lib/seo";
+
+const description =
+  "Technical articles on Next.js, PostgreSQL, motion engineering, computer vision, cybersecurity, and building production software.";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description:
-    "Technical articles on Next.js, PostgreSQL, motion engineering, computer vision, and building production software.",
+  description,
+  ...socialMeta({
+    title: `Writing — ${siteConfig.shortName}`,
+    description,
+    path: "/blogs",
+  }),
 };
 
 export default function BlogsPage() {
@@ -42,6 +52,17 @@ async function BlogsArchive() {
   const blogs = await getBlogs();
   return (
     <>
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "Writing",
+          description,
+          path: "/blogs",
+          items: blogs.map((blog) => ({
+            name: blog.title,
+            path: `/blogs/${blog.slug}`,
+          })),
+        })}
+      />
       <div className="mb-8 flex items-center justify-between border-b border-line pb-4 font-mono text-[0.62rem] tracking-[0.12em] text-muted uppercase">
         <span>All articles</span>
         <span>{String(blogs.length).padStart(2, "0")} entries</span>

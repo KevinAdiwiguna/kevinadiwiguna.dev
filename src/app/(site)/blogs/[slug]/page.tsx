@@ -6,9 +6,11 @@ import { Suspense } from "react";
 import { CertificateCard } from "@/components/blog/certificate-card";
 import { TiptapRenderer } from "@/components/blog/tiptap-renderer";
 import { ArticleReveal } from "@/components/motion/article-reveal";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getCertificateBySlug } from "@/lib/certificates";
-import { formatDate } from "@/lib/content";
+import { formatDate, siteConfig } from "@/lib/content";
 import { getBlogBySlug } from "@/lib/data/blogs";
+import { blogPostingJsonLd, socialMeta } from "@/lib/seo";
 
 type PageParams = { params: Promise<{ slug: string }> };
 
@@ -17,18 +19,28 @@ export async function generateMetadata({
 }: PageParams): Promise<Metadata> {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
-  if (!blog) return { title: "Article not found" };
+  if (!blog) {
+    return {
+      title: "Article not found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   return {
     title: blog.title,
     description: blog.excerpt,
-    openGraph: {
+    keywords: blog.tags,
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    ...socialMeta({
       title: blog.title,
       description: blog.excerpt,
+      path: `/blogs/${slug}`,
       type: "article",
+      image: blog.coverUrl,
       publishedTime: blog.publishedAt?.toISOString(),
+      modifiedTime: blog.updatedAt.toISOString(),
       tags: blog.tags,
-    },
+    }),
   };
 }
 
@@ -55,6 +67,7 @@ async function BlogDetail({ params }: PageParams) {
 
   return (
     <article className="pb-20">
+      <JsonLd data={blogPostingJsonLd(blog, slug)} />
       <header className="border-b border-line pt-10 pb-12 md:pt-14 md:pb-16">
         <div className="container-site">
           <Link
