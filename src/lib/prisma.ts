@@ -1,21 +1,49 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 
-const connectionString =
-  process.env.DATABASE_URL ??
-  "postgresql://postgres:postgres@localhost:5432/kevinadiwiguna";
+/**
+ * Supabase's session-mode pooler caps every project at a small number of
+ * session connections (15 on the free tier). Serverless instances each hold
+ * their own pool, so they can exhaust it quickly (`EMAXCONNSESSION`).
+ *
+ * When DATABASE_URL points at Supabase's pooler on port 5432 (session mode),
+ * transparently switch to port 6543 (transaction mode) and enable PgBouncer
+ * compatibility. Transaction pooling multiplexes many serverless clients over
+ * a few Postgres connections instead.
+ */
+function resolveConnectionString(): string {
+  const raw =
+    process.env.DATABASE_URL ??
+    "postgresql://postgres:postgres@localhost:5432/kevinadiwiguna";
+
+  try {
+    const url = new URL(raw);
+    const isSupabasePooler = url.hostname.endsWith(".pooler.supabase.com");
+    if (isSupabasePooler && (url.port === "5432" || url.port === "")) {
+      url.port = "6543";
+      url.searchParams.set("pgbouncer", "true");
+      url.searchParams.set("connection_limit", "1");
+      return url.toString();
+    }
+    return raw;
+  } catch {
+    return raw;
+  }
+}
+
+const connectionString = resolveConnectionString();
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
 function createPrismaClient(): PrismaClient {
-  // Pool kecil: Supabase pooler membatasi jumlah client per project, dan di
-  // serverless/Vercel setiap instance fungsi punya proses sendiri.
+  // Small per-instance pool: in serverless there is one process per function
+  // instance, and a transaction pooler in front of Postgres handles the rest.
   const adapter = new PrismaPg({
     connectionString,
-    max: 2,
-    idleTimeoutMillis: 10_000,
+    max: 1,
+    idleTimeoutMillis: 5_000,
     connectionTimeoutMillis: 10_000,
   });
   return new PrismaClient({
