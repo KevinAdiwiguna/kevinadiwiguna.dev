@@ -51,13 +51,8 @@ export function ContactTerminal() {
 
       tl.fromTo(
         ".contact-terminal",
-        { y: 46, opacity: 0, clipPath: "inset(0 0 100% 0)" },
-        {
-          y: 0,
-          opacity: 1,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 0.95,
-        },
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9 },
       )
         .from(
           ".contact-card",

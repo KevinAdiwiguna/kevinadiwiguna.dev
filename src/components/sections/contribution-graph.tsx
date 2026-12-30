@@ -1,7 +1,7 @@
 "use client";
 
 import { Activity, Flame, Terminal } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 import type { ContributionDay } from "@/lib/content";
 import { formatDate } from "@/lib/content";
@@ -18,9 +18,15 @@ const levelClasses: Record<ContributionDay["level"], string> = {
 export function ContributionGraph({ data }: { data: ContributionDay[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const statRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const [selected, setSelected] = useState<ContributionDay>(
-    data[data.length - 1] ?? { date: "", count: 0, level: 0 },
-  );
+  const readoutRef = useRef<HTMLSpanElement>(null);
+  const latest = data[data.length - 1];
+
+  // Update the readout through the DOM instead of React state — hovering
+  // the 365-cell grid must not re-render the whole component.
+  const describeDay = (day: ContributionDay) =>
+    day.date
+      ? `${formatDate(day.date)} — ${day.count} commit${day.count === 1 ? "" : "s"}`
+      : "no data";
 
   const weeks = useMemo(() => {
     const chunks: ContributionDay[][] = [];
@@ -158,10 +164,8 @@ export function ContributionGraph({ data }: { data: ContributionDay[] }) {
       <div className="rounded-[22px] border border-line bg-surface/50 p-4 md:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase">
           <span className="text-foreground/70">Last 12 months</span>
-          <span className="text-foreground/80" aria-live="polite">
-            {selected.date
-              ? `${formatDate(selected.date)} — ${selected.count} commit${selected.count === 1 ? "" : "s"}`
-              : "no data"}
+          <span ref={readoutRef} className="text-foreground/80">
+            {latest ? describeDay(latest) : "no data"}
           </span>
         </div>
 
@@ -193,7 +197,11 @@ export function ContributionGraph({ data }: { data: ContributionDay[] }) {
                       "contrib-cell size-[11px] rounded-[2px] border transition-[transform,outline-color] duration-150 hover:z-10 hover:scale-150 hover:outline hover:outline-1 hover:outline-foreground/60",
                       levelClasses[day.level],
                     )}
-                    onMouseEnter={() => setSelected(day)}
+                    onMouseEnter={() => {
+                      if (readoutRef.current) {
+                        readoutRef.current.textContent = describeDay(day);
+                      }
+                    }}
                     title={`${formatDate(day.date)} — ${day.count} contributions`}
                   />
                 ))}

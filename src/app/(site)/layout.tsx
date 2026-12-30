@@ -18,10 +18,6 @@ export default function SiteLayout({
             aria-hidden
             className="grid-lines pointer-events-none fixed inset-0 z-0 opacity-[0.22] [mask-image:radial-gradient(ellipse_at_50%_0%,black_10%,transparent_75%)]"
           />
-          <div
-            aria-hidden
-            className="noise-overlay pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
-          />
           <MagneticCursor />
           <ScrollProgress />
           <Suspense fallback={null}>
@@ -35,7 +31,7 @@ export default function SiteLayout({
           </a>
           <Suspense
             fallback={
-              <div className="fixed inset-x-0 top-0 z-40 h-16 border-b border-line bg-background/70 backdrop-blur-xl" />
+              <div className="fixed inset-x-0 top-0 z-40 h-16 border-b border-line bg-background/95" />
             }
           >
             <SiteHeader />

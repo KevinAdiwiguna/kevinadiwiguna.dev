@@ -60,10 +60,10 @@ export function Hero() {
           "-=0.6",
         );
 
-      // Scroll-scrubbed depth.
-      gsap.to(".hero-title", {
-        yPercent: -8,
-        ease: "none",
+      // Scroll-scrubbed depth — one timeline / one ScrollTrigger instead of
+      // four separate scrollers competing on each frame.
+      const scrub = gsap.timeline({
+        defaults: { ease: "none" },
         scrollTrigger: {
           trigger: ref.current,
           start: "top top",
@@ -71,39 +71,11 @@ export function Hero() {
           scrub: true,
         },
       });
-
-      gsap.to(".hero-card", {
-        y: -46,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      gsap.to(".hero-outline", {
-        xPercent: -16,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      gsap.to(".hero-fade", {
-        opacity: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "45% top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
+      scrub
+        .to(".hero-title", { yPercent: -8 }, 0)
+        .to(".hero-card", { y: -46 }, 0)
+        .to(".hero-outline", { xPercent: -16 }, 0)
+        .to(".hero-fade", { opacity: 0 }, 0.45);
 
       // Subtle pointer parallax on the portrait card.
       const media = gsap.matchMedia();

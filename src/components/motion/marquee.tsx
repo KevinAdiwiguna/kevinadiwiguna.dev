@@ -1,7 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
+import {
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+  useGSAP,
+} from "@/components/motion/gsap";
 
 /**
  * Seamless, GSAP-driven marquee. Renders its children twice (the second copy
@@ -43,7 +48,23 @@ export function Marquee({
         duration: speed,
         ease: "none",
         repeat: -1,
+        force3D: true,
       });
+
+      // Only burn frames while the marquee is actually on screen.
+      const visibility = ScrollTrigger.create({
+        trigger: wrapper,
+        start: "top bottom",
+        end: "bottom top",
+        onToggle: (self) => {
+          if (self.isActive) {
+            tween.play();
+          } else {
+            tween.pause();
+          }
+        },
+      });
+      if (!visibility.isActive) tween.pause();
 
       let slow: gsap.core.Tween | null = null;
       const setSpeed = (value: number) => {
@@ -73,6 +94,7 @@ export function Marquee({
           wrapper.removeEventListener("pointerenter", onEnter);
           wrapper.removeEventListener("pointerleave", onLeave);
         }
+        visibility.kill();
         tween.kill();
         slow?.kill();
       };

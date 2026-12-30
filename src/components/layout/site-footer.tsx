@@ -35,13 +35,8 @@ export function SiteFooter() {
       tl.from(".footer-kicker", { opacity: 0, y: 12, duration: 0.5 })
         .fromTo(
           ".footer-title",
-          { yPercent: 24, opacity: 0, clipPath: "inset(0 0 100% 0)" },
-          {
-            yPercent: 0,
-            opacity: 1,
-            clipPath: "inset(0 0 -14% 0)",
-            duration: 0.95,
-          },
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9 },
           "-=0.25",
         )
         .from(

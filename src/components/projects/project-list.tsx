@@ -45,13 +45,12 @@ export function ProjectList({ projects }: { projects: ProjectView[] }) {
       if (prefersReducedMotion()) return;
       gsap.fromTo(
         ".project-row",
-        { opacity: 0, y: 32, clipPath: "inset(0 0 100% 0)" },
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 0.8,
-          stagger: 0.075,
+          duration: 0.75,
+          stagger: 0.07,
           ease: "expo.out",
           scrollTrigger: {
             trigger: ref.current,
@@ -161,11 +160,37 @@ function ProjectRow({
   const hue = 70 + index * 47;
   const titleRef = useRef<HTMLHeadingElement>(null);
   const arrowRef = useRef<HTMLSpanElement>(null);
+  const quickRef = useRef<{
+    titleX: (value: number) => void;
+    arrowX: (value: number) => void;
+    arrowY: (value: number) => void;
+  } | null>(null);
+
+  const getQuick = () => {
+    if (!quickRef.current && titleRef.current && arrowRef.current) {
+      quickRef.current = {
+        titleX: gsap.quickTo(titleRef.current, "x", {
+          duration: 0.5,
+          ease: "expo.out",
+        }),
+        arrowX: gsap.quickTo(arrowRef.current, "x", {
+          duration: 0.45,
+          ease: "power3.out",
+        }),
+        arrowY: gsap.quickTo(arrowRef.current, "y", {
+          duration: 0.45,
+          ease: "power3.out",
+        }),
+      };
+    }
+    return quickRef.current;
+  };
 
   const onPointerMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
     if (prefersReducedMotion()) return;
     const arrow = arrowRef.current;
-    if (!arrow) return;
+    const quick = getQuick();
+    if (!arrow || !quick) return;
     const rect = arrow.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -173,53 +198,25 @@ function ProjectRow({
     const dy = event.clientY - cy;
     const distance = Math.hypot(dx, dy);
     if (distance < 140) {
-      gsap.to(arrow, {
-        x: dx * 0.16,
-        y: dy * 0.16,
-        duration: 0.45,
-        ease: "power3.out",
-        overwrite: true,
-      });
+      quick.arrowX(dx * 0.16);
+      quick.arrowY(dy * 0.16);
     } else {
-      gsap.to(arrow, {
-        x: 0,
-        y: 0,
-        duration: 0.45,
-        ease: "power3.out",
-        overwrite: true,
-      });
+      quick.arrowX(0);
+      quick.arrowY(0);
     }
   };
 
   const onPointerEnter = () => {
-    if (prefersReducedMotion() || !titleRef.current) return;
-    gsap.to(titleRef.current, {
-      x: 8,
-      duration: 0.5,
-      ease: "expo.out",
-      overwrite: true,
-    });
+    if (prefersReducedMotion()) return;
+    getQuick()?.titleX(8);
   };
 
   const onPointerLeave = () => {
     if (prefersReducedMotion()) return;
-    if (titleRef.current) {
-      gsap.to(titleRef.current, {
-        x: 0,
-        duration: 0.45,
-        ease: "power3.out",
-        overwrite: true,
-      });
-    }
-    if (arrowRef.current) {
-      gsap.to(arrowRef.current, {
-        x: 0,
-        y: 0,
-        duration: 0.45,
-        ease: "power3.out",
-        overwrite: true,
-      });
-    }
+    const quick = getQuick();
+    quick?.titleX(0);
+    quick?.arrowX(0);
+    quick?.arrowY(0);
   };
 
   return (

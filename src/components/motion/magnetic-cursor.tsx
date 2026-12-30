@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { gsap } from "@/components/motion/gsap";
 
 type Preview = {
   title: string;
@@ -24,6 +25,8 @@ export function MagneticCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -33,28 +36,60 @@ export function MagneticCursor() {
     if (!fine || reduced) return;
 
     setEnabled(true);
-    document.documentElement.dataset.cursorActive = "true";
+  }, []);
 
-    const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const ring = { x: pointer.x, y: pointer.y };
-    const preview = { x: pointer.x, y: pointer.y };
-    let frame = 0;
+  useEffect(() => {
+    if (!enabled) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    const preview = previewRef.current;
+    if (!dot || !ring || !preview) return;
+
+    document.documentElement.dataset.cursorActive = "true";
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
+
+    // GSAP quickTo tweens run on the shared ticker — no extra rAF loop,
+    // and nothing is updated while the pointer is idle.
+    const dotX = gsap.quickTo(dot, "x", { duration: 0.1, ease: "power2.out" });
+    const dotY = gsap.quickTo(dot, "y", { duration: 0.1, ease: "power2.out" });
+    const ringX = gsap.quickTo(ring, "x", {
+      duration: 0.32,
+      ease: "power3.out",
+    });
+    const ringY = gsap.quickTo(ring, "y", {
+      duration: 0.32,
+      ease: "power3.out",
+    });
+    const prevX = gsap.quickTo(preview, "x", {
+      duration: 0.45,
+      ease: "power3.out",
+    });
+    const prevY = gsap.quickTo(preview, "y", {
+      duration: 0.45,
+      ease: "power3.out",
+    });
+
     let visible = false;
 
     const onMove = (event: PointerEvent) => {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
+      const { clientX, clientY } = event;
+      dotX(clientX);
+      dotY(clientY);
+      ringX(clientX);
+      ringY(clientY);
+      prevX(clientX + 28);
+      prevY(clientY + 24);
       if (!visible) {
         visible = true;
-        if (ringRef.current) ringRef.current.style.opacity = "1";
-        if (dotRef.current) dotRef.current.style.opacity = "1";
+        dot.style.opacity = "1";
+        ring.style.opacity = "1";
       }
     };
 
     const onLeave = () => {
       visible = false;
-      if (ringRef.current) ringRef.current.style.opacity = "0";
-      if (dotRef.current) dotRef.current.style.opacity = "0";
+      dot.style.opacity = "0";
+      ring.style.opacity = "0";
       setState(initialState);
     };
 
@@ -66,7 +101,6 @@ export function MagneticCursor() {
       const interactive = target.closest<HTMLElement>(
         "a, button, [role='button'], input, textarea, select, [data-cursor]",
       );
-
       const label =
         target.closest<HTMLElement>("[data-cursor-label]")?.dataset
           .cursorLabel ?? "";
@@ -80,53 +114,37 @@ export function MagneticCursor() {
           }
         : null;
 
-      setState((current) => {
-        if (
-          current.active === Boolean(interactive) &&
-          current.label === label &&
-          current.preview?.title === previewData?.title
-        ) {
-          return current;
-        }
-        return { active: Boolean(interactive), label, preview: previewData };
+      const current = stateRef.current;
+      if (
+        current.active === Boolean(interactive) &&
+        current.label === label &&
+        current.preview?.title === previewData?.title
+      ) {
+        return;
+      }
+      setState({
+        active: Boolean(interactive),
+        label,
+        preview: previewData,
       });
-    };
-
-    const tick = () => {
-      ring.x += (pointer.x - ring.x) * 0.16;
-      ring.y += (pointer.y - ring.y) * 0.16;
-      preview.x += (pointer.x - preview.x) * 0.1;
-      preview.y += (pointer.y - preview.y) * 0.1;
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
-      }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0) translate(-50%, -50%)`;
-      }
-      if (previewRef.current) {
-        previewRef.current.style.transform = `translate3d(${preview.x + 28}px, ${preview.y + 24}px, 0)`;
-      }
-
-      frame = window.requestAnimationFrame(tick);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerover", onOver, { passive: true });
     document.addEventListener("pointerleave", onLeave);
-    frame = window.requestAnimationFrame(tick);
 
     return () => {
-      window.cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerleave", onLeave);
+      gsap.killTweensOf([dot, ring, preview]);
       delete document.documentElement.dataset.cursorActive;
-      setEnabled(false);
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
+
+  const stateVisible = Boolean(state.preview);
 
   return (
     <div
@@ -141,7 +159,7 @@ export function MagneticCursor() {
         ref={ringRef}
         data-active={state.active}
         data-label={state.label ? "true" : "false"}
-        className="fixed top-0 left-0 flex size-9 items-center justify-center rounded-full border border-accent/70 bg-accent/5 opacity-0 backdrop-blur-[1px] transition-[width,height,background-color,opacity] duration-300 ease-out data-[active=true]:size-20 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground data-[label=true]:size-24"
+        className="fixed top-0 left-0 flex size-9 items-center justify-center rounded-full border border-accent/70 bg-accent/5 opacity-0 transition-[width,height,background-color,opacity] duration-300 ease-out data-[active=true]:size-20 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground data-[label=true]:size-24"
       >
         {state.label ? (
           <span className="px-2 text-center font-mono text-[0.55rem] leading-tight font-semibold tracking-[0.16em] uppercase">
@@ -152,7 +170,7 @@ export function MagneticCursor() {
 
       <div
         ref={previewRef}
-        data-visible={state.preview ? "true" : "false"}
+        data-visible={stateVisible ? "true" : "false"}
         className="fixed top-0 left-0 w-72 origin-top-left scale-90 opacity-0 transition-[opacity,scale] duration-300 ease-out data-[visible=true]:scale-100 data-[visible=true]:opacity-100"
       >
         {state.preview ? <PreviewCard preview={state.preview} /> : null}
@@ -163,7 +181,7 @@ export function MagneticCursor() {
 
 function PreviewCard({ preview }: { preview: Preview }) {
   return (
-    <div className="overflow-hidden rounded-sm border border-line-strong bg-surface shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+    <div className="overflow-hidden rounded-xl border border-line-strong bg-surface shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
       <div
         className="relative flex h-40 items-end overflow-hidden p-4"
         style={{
@@ -175,10 +193,12 @@ function PreviewCard({ preview }: { preview: Preview }) {
           <img
             src={preview.src}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 size-full object-cover"
           />
         ) : (
-          <span className="font-display text-6xl leading-none text-black/25">
+          <span className="font-serif-italic text-6xl leading-none text-black/25">
             {preview.title.slice(0, 2).toUpperCase()}
           </span>
         )}

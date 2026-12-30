@@ -33,7 +33,7 @@ export default function LoginPage({
           Admin
         </Link>
 
-        <div className="rounded-[28px] border border-line bg-surface/70 p-7 backdrop-blur-xl md:p-9">
+        <div className="rounded-[28px] border border-line bg-surface/70 p-7 md:p-9">
           <div className="mb-4 flex items-center justify-between">
             <p className="eyebrow">
               <span className="eyebrow-dot" />

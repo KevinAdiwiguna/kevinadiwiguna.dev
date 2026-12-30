@@ -18,13 +18,12 @@ export default function SiteTemplate({
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.fromTo(
         ref.current,
-        { opacity: 0, y: 28, clipPath: "inset(0 0 5% 0)" },
+        { opacity: 0, y: 22 },
         {
           opacity: 1,
           y: 0,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 0.8,
-          clearProps: "opacity,transform,clipPath",
+          duration: 0.75,
+          clearProps: "opacity,transform",
         },
       );
 

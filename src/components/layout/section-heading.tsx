@@ -40,13 +40,8 @@ export function SectionHeading({
         )
         .fromTo(
           ".sh-title",
-          { yPercent: 20, opacity: 0, clipPath: "inset(0 0 100% 0)" },
-          {
-            yPercent: 0,
-            opacity: 1,
-            clipPath: "inset(0 0 -14% 0)",
-            duration: 0.95,
-          },
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9 },
           0.08,
         )
         .from(".sh-desc", { opacity: 0, y: 16, duration: 0.6 }, 0.32);

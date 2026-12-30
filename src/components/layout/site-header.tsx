@@ -46,20 +46,26 @@ export function SiteHeader() {
         paused: true,
       });
 
+      let hidden = false;
       const trigger = ScrollTrigger.create({
         start: 0,
         end: "max",
         onUpdate: (self) => {
           const y = self.scroll();
           if (y < 140) {
-            hide.pause();
-            show.play();
+            if (hidden) {
+              hidden = false;
+              hide.pause();
+              show.play();
+            }
             return;
           }
-          if (self.direction === 1) {
+          if (self.direction === 1 && !hidden) {
+            hidden = true;
             show.pause();
             hide.play();
-          } else {
+          } else if (self.direction === -1 && hidden) {
+            hidden = false;
             hide.pause();
             show.play();
           }
@@ -82,16 +88,12 @@ export function SiteHeader() {
       if (!menu) return;
 
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.fromTo(
-        menu,
-        { clipPath: "inset(0 0 100% 0)" },
-        { clipPath: "inset(0 0 0% 0)", duration: 0.65 },
-      )
+      tl.fromTo(menu, { yPercent: -100 }, { yPercent: 0, duration: 0.6 })
         .fromTo(
           ".mobile-menu-link",
           { yPercent: 110, opacity: 0 },
           { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.055 },
-          "-=0.42",
+          "-=0.4",
         )
         .fromTo(
           ".mobile-menu-brand",
@@ -116,9 +118,8 @@ export function SiteHeader() {
       return;
     }
     gsap.to(menu, {
-      clipPath: "inset(0 0 100% 0)",
-      opacity: 0,
-      duration: 0.35,
+      yPercent: -100,
+      duration: 0.32,
       ease: "power3.in",
       onComplete: () => setMenuOpen(false),
     });
@@ -134,9 +135,8 @@ export function SiteHeader() {
           return;
         }
         gsap.to(menu, {
-          clipPath: "inset(0 0 100% 0)",
-          opacity: 0,
-          duration: 0.35,
+          yPercent: -100,
+          duration: 0.32,
           ease: "power3.in",
           onComplete: () => setMenuOpen(false),
         });
@@ -150,7 +150,7 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-background/85 backdrop-blur-xl"
+        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-background/95"
       >
         <div className="container-site flex h-16 items-center justify-between gap-6">
           <Link

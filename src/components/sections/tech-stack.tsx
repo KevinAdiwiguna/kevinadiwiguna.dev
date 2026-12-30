@@ -31,14 +31,8 @@ export function TechStack() {
       })
         .fromTo(
           ".tech-card",
-          { opacity: 0, y: 34, clipPath: "inset(0 0 100% 0)" },
-          {
-            opacity: 1,
-            y: 0,
-            clipPath: "inset(0 0 0% 0)",
-            duration: 0.85,
-            stagger: 0.08,
-          },
+          { opacity: 0, y: 34 },
+          { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
           "-=0.45",
         )
         .from(

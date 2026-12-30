@@ -33,13 +33,8 @@ export function PageHero({
         )
         .fromTo(
           ".page-hero-title",
-          { yPercent: 16, opacity: 0, clipPath: "inset(0 0 100% 0)" },
-          {
-            yPercent: 0,
-            opacity: 1,
-            clipPath: "inset(0 0 -14% 0)",
-            duration: 1.05,
-          },
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.95 },
           "-=0.4",
         )
         .from(
